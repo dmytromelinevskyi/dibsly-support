@@ -37,6 +37,10 @@ test("fees follow the person's items and a fee's quantity is never units", () =>
   assert.equal(receiptPart(items, { 0: { people: 1 } }, 4400), 1100);
   assert.equal(myFee(items, { 0: { people: 1 } }, items[2]), 100);
   assert.equal(receiptPart(items, { 2: { people: 1 } }, 4400), 0);
+  // A fee shared by hand: half the service, or none of it.
+  assert.equal(myFee(items, { 0: { people: 1 } }, items[2], { 2: { people: 2 } }), 200);
+  assert.equal(receiptPart(items, { 0: { people: 1 } }, 4400, { 2: { people: 2 } }), 1200);
+  assert.equal(receiptPart(items, { 0: { people: 1 } }, 4400, { 2: { none: true } }), 1000);
 });
 test('existing v1 deflated receipt links decode without network access', async () => {
   const receipt = {

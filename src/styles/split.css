@@ -133,8 +133,10 @@ main#app {
   border-top: 0;
 }
 .item.fee {
-  cursor: default;
   color: var(--secondary);
+}
+.item.fee.mine {
+  color: inherit;
 }
 .check,
 .check-space {
@@ -515,6 +517,20 @@ select.share {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.tile.byitems {
+  width: 100%;
+  min-height: 52px;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+.tile.byitems strong {
+  font-size: 17px;
+}
+.tile.byitems span {
+  font-size: 15px;
 }
 .tile.on {
   background: var(--accent-soft);

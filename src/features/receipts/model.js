@@ -31,16 +31,26 @@ export function mineGoods(items, shares) {
 export const goodsSum = (items) =>
   items.filter((item) => !item.fee).reduce((value, item) => value + item.minor, 0);
 // Fees (service, delivery, the tips the sharer paid) follow the person's items, as in the app (owner, 2026-12-02);
-// discounts stay with the payer, anything added above the items follows the part.
-export function receiptPart(items, shares, total) {
+// discounts stay with the payer, anything added above the items follows the part. A fee shared by hand is in
+// `feeShares` ({ people: n } = one of n, { none: true } = not theirs; owner, the same day: «не могу выделить
+// обслуговывание и выбрать свою сумму»).
+export function receiptPart(items, shares, total, feeShares = {}) {
   const sum = items.reduce((value, item) => value + item.minor, 0),
     goods = goodsSum(items);
   if (!sum || !goods) return 0;
-  return Math.round(((mineGoods(items, shares) * sum) / goods) * Math.max(total / sum, 1));
+  const mine = mineGoods(items, shares),
+    fees = items
+      .filter((item) => item.fee)
+      .reduce((value, fee) => value + feeExact(fee, mine, goods, feeShares[fee.id]), 0);
+  return Math.round((mine + fees) * Math.max(total / sum, 1));
 }
-export function myFee(items, shares, fee) {
+export function myFee(items, shares, fee, feeShares = {}) {
   const goods = goodsSum(items);
-  return goods ? Math.round((fee.minor * mineGoods(items, shares)) / goods) : 0;
+  return goods ? Math.round(feeExact(fee, mineGoods(items, shares), goods, feeShares[fee.id])) : 0;
+}
+function feeExact(fee, mine, goods, share) {
+  if (share) return fee.minor * fraction(fee, share);
+  return (fee.minor * mine) / goods;
 }
 export async function decodeReceipt(fragment) {
   let base64 = fragment.replace(/-/g, '+').replace(/_/g, '/');

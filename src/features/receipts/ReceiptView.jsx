@@ -19,11 +19,18 @@ function stored(key, fallback) {
 }
 // The second tap on a marked item, as in the app (owner, 2026-12-02: «надо упрощать»): how many shared it, big tiles
 // 1 … 8 with the friend's money under each, or how many of a line's units were theirs; «Не моє» unmarks it.
-function ShareSheet({ item, share, onChoose, onClose, money, t }) {
-  const count = item.units || 8,
+// A fee (service, delivery) asks the same, with «За моїми позиціями» on top — what it is until changed.
+function ShareSheet({ item, share, byItems, onChoose, onClose, money, t }) {
+  const isFee = byItems !== undefined,
+    count = item.units || 8,
     many = item.units > 12,
     choice = (n) => (item.units ? { units: n } : { people: n }),
-    chosen = (n) => (item.units ? share?.units === n : (share?.people || 1) === n && !share?.k),
+    chosen = (n) =>
+      item.units
+        ? share?.units === n
+        : isFee
+          ? share?.people === n
+          : (share?.people || 1) === n && !share?.k,
     current = share?.units || 1;
   useEffect(() => {
     const close = (event) => event.key === 'Escape' && onClose();
@@ -47,7 +54,18 @@ function ShareSheet({ item, share, onChoose, onClose, money, t }) {
             {item.name} · {money(item.minor)}
           </strong>
         </div>
-        <p className="muted">{item.units ? t.howManyMine : t.howMany}</p>
+        <p className="muted">{isFee ? t.feeHowMany : item.units ? t.howManyMine : t.howMany}</p>
+        {isFee ? (
+          <button
+            type="button"
+            className={`tile byitems${share ? '' : ' on'}`}
+            aria-pressed={!share}
+            onClick={() => onChoose(null, true)}
+          >
+            <strong>{t.byItems}</strong>
+            <span>{money(byItems)}</span>
+          </button>
+        ) : null}
         {many ? (
           <div className="stepper">
             <button
@@ -95,7 +113,11 @@ function ShareSheet({ item, share, onChoose, onClose, money, t }) {
             ))}
           </div>
         )}
-        <button type="button" className="wide secondary" onClick={() => onChoose(null, true)}>
+        <button
+          type="button"
+          className="wide secondary"
+          onClick={() => onChoose(isFee ? { none: true } : null, true)}
+        >
           {t.notMine}
         </button>
       </div>
@@ -111,6 +133,7 @@ export default function ReceiptView({ receipt, t, lang }) {
     total = Number(receipt.t) || sum,
     paidTips = receipt.a === 1;
   const [shares, setShares] = useState(() => stored(key, {})),
+    [feeShares, setFeeShares] = useState(() => stored(key + '-fees', {})),
     [sharing, setSharing] = useState(null),
     [tipMode, setTipMode] = useState(() =>
       stored(key + '-tipmode', 'percent') === 'amount' ? 'amount' : 'percent'
@@ -127,7 +150,7 @@ export default function ReceiptView({ receipt, t, lang }) {
       currency: /^[A-Z]{3}$/.test(receipt.c) ? receipt.c : 'UAH',
     }),
     money = (minor) => formatter.format(minor / 100);
-  const base = receiptPart(items, shares, total),
+  const base = receiptPart(items, shares, total, feeShares),
     goodsTotal = goodsSum(items),
     tips = paidTips
       ? 0
@@ -140,14 +163,22 @@ export default function ReceiptView({ receipt, t, lang }) {
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(shares));
+      localStorage.setItem(key + '-fees', JSON.stringify(feeShares));
       localStorage.setItem(key + '-tipmode', JSON.stringify(tipMode));
       localStorage.setItem(key + '-tip', JSON.stringify(tip));
       localStorage.setItem(key + '-tipminor', JSON.stringify(tipMinor));
     } catch {}
-  }, [key, shares, tipMode, tip, tipMinor]);
+  }, [key, shares, feeShares, tipMode, tip, tipMinor]);
   useEffect(() => () => clearTimeout(timer.current), []);
   const setShare = (id, value) =>
     setShares((previous) => {
+      const next = { ...previous };
+      if (value) next[id] = value;
+      else delete next[id];
+      return next;
+    });
+  const setFeeShare = (id, value) =>
+    setFeeShares((previous) => {
       const next = { ...previous };
       if (value) next[id] = value;
       else delete next[id];
@@ -237,16 +268,37 @@ export default function ReceiptView({ receipt, t, lang }) {
             </button>
           );
         })}
-        {fees.map((fee) => (
-          <div key={fee.id} className="item fee">
-            <span className="check-space" aria-hidden="true" />
-            <span className="name">{fee.name}</span>
-            <span className="amount">
-              <span className="strong">{money(myFee(items, shares, fee))}</span>
-              <span className="of">{fill(t.of, money(fee.minor))}</span>
-            </span>
-          </div>
-        ))}
+        {fees.map((fee) => {
+          const mine = myFee(items, shares, fee, feeShares),
+            share = feeShares[fee.id],
+            label =
+              share?.people === 1
+                ? t.onlyMe
+                : share?.people > 1
+                  ? fill(t.shared, share.people)
+                  : '';
+          return (
+            <button
+              key={fee.id}
+              type="button"
+              className={`item fee${mine > 0 ? ' mine' : ''}`}
+              aria-pressed={mine > 0}
+              onClick={() => setSharing(fee)}
+            >
+              <span className="check" aria-hidden="true">
+                {mine > 0 ? '✓' : ''}
+              </span>
+              <span className="name">
+                {fee.name}
+                {label ? <span className="tag">{label}</span> : null}
+              </span>
+              <span className="amount">
+                <span className={mine > 0 ? 'strong' : ''}>{money(mine)}</span>
+                <span className="of">{fill(t.of, money(fee.minor))}</span>
+              </span>
+            </button>
+          );
+        })}
       </section>
       {fees.length ? <p className="hint">{paidTips ? t.paidTips : t.fees}</p> : null}
       {!paidTips ? (
@@ -329,12 +381,14 @@ export default function ReceiptView({ receipt, t, lang }) {
       {sharing ? (
         <ShareSheet
           item={sharing}
-          share={shares[sharing.id]}
+          share={sharing.fee ? feeShares[sharing.id] : shares[sharing.id]}
+          byItems={sharing.fee ? myFee(items, shares, sharing) : undefined}
           money={money}
           t={t}
           onClose={() => setSharing(null)}
           onChoose={(value, close) => {
-            setShare(sharing.id, value);
+            if (sharing.fee) setFeeShare(sharing.id, value);
+            else setShare(sharing.id, value);
             if (close) setSharing(null);
           }}
         />
