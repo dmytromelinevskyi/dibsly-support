@@ -265,6 +265,9 @@ export default function ReceiptView({ receipt, t, lang }) {
                 className={tipMode === mode ? 'on' : ''}
                 onClick={() => setTipMode(mode)}
               >
+                <span className="sym" aria-hidden="true">
+                  {mode === 'amount' ? '¤' : '%'}
+                </span>
                 {mode === 'amount' ? t.amount : t.percent}
               </button>
             ))}
