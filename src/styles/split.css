@@ -33,15 +33,21 @@ body {
   line-height: 1.45;
   -webkit-tap-highlight-color: transparent;
 }
-main {
+/* #app: the site's pages.css gives every main a 96–112px top for its fixed nav (owner, 2026-12-02: «сверху огромное
+   пространство»). */
+main#app {
   width: min(560px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 8px 0 190px;
+  padding: 4px 0 calc(110px + env(safe-area-inset-bottom));
 }
+/* Sticky on a solid background, so the content never shows through or under it (owner, 2026-12-02). */
 .top {
-  width: min(560px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 18px 0 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--background);
+  width: 100%;
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, calc((100% - 560px) / 2)) 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -70,12 +76,12 @@ main {
   font-size: 14px;
   white-space: nowrap;
 }
-.card {
+#app .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 18px;
-  margin-bottom: 12px;
+  border-radius: 22px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
 }
 .head {
   text-align: center;
@@ -83,11 +89,14 @@ main {
 .merchant {
   font-family: var(--display);
   font-weight: 650;
-  font-size: 18px;
+  font-size: 15px;
+  color: var(--secondary);
+  margin-bottom: 2px;
 }
 .part {
   font-family: var(--display);
-  font-size: 44px;
+  line-height: 1.1;
+  font-size: 40px;
   font-weight: 750;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -99,32 +108,41 @@ main {
 .hint {
   color: var(--secondary);
   font-size: 14px;
-  margin: 0 0 8px;
+  margin: 4px 4px 8px;
 }
-.row {
-  border-top: 1px solid var(--border);
-}
-.row:first-of-type {
-  border-top: 0;
+.list {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 .item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  min-height: 48px;
-  padding: 6px 0;
+  min-height: 58px;
+  padding: 8px 0;
   border: 0;
+  border-top: 1px solid var(--border);
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.check {
+.item:first-child {
+  border-top: 0;
+}
+.item.fee {
+  cursor: default;
+  color: var(--secondary);
+}
+.check,
+.check-space {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
+}
+.check {
   border-radius: 50%;
   border: 2px solid var(--secondary);
   display: grid;
@@ -139,17 +157,32 @@ main {
 }
 .name {
   flex: 1;
+  min-width: 0;
 }
 .qty {
   color: var(--secondary);
   font-size: 14px;
-  margin-left: 4px;
+}
+.tag {
+  display: block;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 650;
 }
 .amount {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   white-space: nowrap;
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
+}
+.amount .strong {
+  color: var(--text);
+}
+.amount .of {
+  font-size: 12px;
 }
 /* The friend's part of a marked item, on its own line under it (owner, 2026-10-03: − and + squeezed the
            name and the amount into a narrow column). */
@@ -193,7 +226,8 @@ main {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  z-index: 5;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   background: var(--background);
   border-top: 1px solid var(--border);
 }
@@ -201,17 +235,15 @@ main {
   width: min(560px, 100%);
   margin: 0 auto;
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
 }
 /* The friend's part under their thumb too (owner, 2026-10-10): the top of the page scrolls away. */
 .bar-part {
-  width: min(560px, 100%);
-  margin: 0 auto 10px;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
   color: var(--secondary);
+  font-size: 13px;
   font-weight: 600;
 }
 .bar-part strong {
@@ -219,7 +251,8 @@ main {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
-.bar button {
+.bar button,
+.wide {
   flex: 1;
   min-height: 50px;
   border-radius: 25px;
@@ -227,6 +260,14 @@ main {
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+}
+.bar button:disabled {
+  opacity: 0.5;
+}
+.bar p {
+  width: min(560px, 100%);
+  margin: 8px auto 0;
+  font-size: 14px;
 }
 .primary {
   background: var(--accent);
@@ -390,4 +431,106 @@ select.share {
 .error {
   text-align: center;
   padding: 60px 0;
+}
+.tipown input {
+  font-size: 17px;
+}
+/* «На скількох ділили?» — a sheet from the bottom with big tiles (owner, 2026-12-02: «все мелко»). */
+.sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  width: min(560px, 100%);
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sheet-head strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sheet > .muted {
+  margin: 10px 0 12px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tile {
+  min-height: 64px;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: rgba(246, 235, 221, 0.06);
+  color: inherit;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.tile strong {
+  font-size: 20px;
+}
+.tile span {
+  font-size: 12px;
+  color: var(--secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tile.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stepper div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stepper .round {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+.wide {
+  width: 100%;
 }

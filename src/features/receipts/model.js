@@ -1,17 +1,18 @@
-export const clampPeople = (value) => Math.min(Math.max(Math.round(Number(value) || 2), 2), 8);
 export const clampTip = (value) => Math.min(Math.max(Math.round(Number(value) || 0), 0), 100);
+// A fee's quantity is never units: «Обслуговування ×82» is not 82 parts (owner, 2026-12-02: «undefined/82»).
 export function receiptItems(receipt) {
   return (receipt.i || [])
     .map((row, id) => {
       const qty = String(row[2] || ''),
+        fee = row[3] === 1,
         count = /^\d+$/.test(qty.trim()) ? Number(qty) : 0;
       return {
         id,
         name: String(row[0] || ''),
         minor: Number(row[1]) || 0,
-        qty,
-        units: count > 1 && count <= 999 ? count : 0,
-        fee: row[3] === 1,
+        qty: fee ? '' : qty,
+        units: !fee && count > 1 && count <= 999 ? count : 0,
+        fee,
       };
     })
     .filter((item) => item.minor > 0);
@@ -21,33 +22,25 @@ export function fraction(item, share) {
   if (share.units) return item.units ? Math.min(share.units, item.units) / item.units : 1;
   return share.people ? Math.min(share.k || 1, share.people) / share.people : 0;
 }
+// The person's items at the receipt's prices, without the fees.
+export function mineGoods(items, shares) {
+  return items
+    .filter((item) => !item.fee)
+    .reduce((value, item) => value + item.minor * fraction(item, shares[item.id]), 0);
+}
+export const goodsSum = (items) =>
+  items.filter((item) => !item.fee).reduce((value, item) => value + item.minor, 0);
+// Fees (service, delivery, the tips the sharer paid) follow the person's items, as in the app (owner, 2026-12-02);
+// discounts stay with the payer, anything added above the items follows the part.
 export function receiptPart(items, shares, total) {
-  const sum = items.reduce((value, item) => value + item.minor, 0);
-  if (!sum) return 0;
-  const mine = items.reduce(
-    (value, item) => value + item.minor * fraction(item, shares[item.id]),
-    0
-  );
-  // Discounts belong to the payer; service above the item sum follows the selected share.
-  return Math.round(mine * Math.max(total / sum, 1));
+  const sum = items.reduce((value, item) => value + item.minor, 0),
+    goods = goodsSum(items);
+  if (!sum || !goods) return 0;
+  return Math.round(((mineGoods(items, shares) * sum) / goods) * Math.max(total / sum, 1));
 }
-export function changeTable(shares, previous, next) {
-  return Object.fromEntries(
-    Object.entries(shares).map(([id, share]) => {
-      if (share.people !== previous) return [id, share];
-      const k = Math.min(share.k || 1, next - 1);
-      return [id, k > 1 ? { people: next, k } : { people: next }];
-    })
-  );
-}
-export function changePortion(item, current, direction) {
-  if (item.units) {
-    const units = Math.min((current?.units || 0) + direction, item.units);
-    return units > 0 ? { units } : null;
-  }
-  const k = (current?.k || 1) + direction;
-  if (k >= current.people) return { people: 1 };
-  return k > 1 ? { people: current.people, k } : { people: current.people };
+export function myFee(items, shares, fee) {
+  const goods = goodsSum(items);
+  return goods ? Math.round((fee.minor * mineGoods(items, shares)) / goods) : 0;
 }
 export async function decodeReceipt(fragment) {
   let base64 = fragment.replace(/-/g, '+').replace(/_/g, '/');

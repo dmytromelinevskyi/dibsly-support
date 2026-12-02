@@ -31,7 +31,12 @@ export default function SplitPage() {
       setState({ lang, receipt: null, error: '' });
       decodeReceipt(fragment)
         .then((receipt) => {
-          if (!cancelled && current === generation) setState({ lang, receipt, error: '' });
+          if (cancelled || current !== generation) return;
+          // The sharer's language in Dibsly first (owner, 2026-12-02: his link opened in English), then the browser's.
+          const own = receiptStrings[receipt.l] ? receipt.l : lang;
+          document.documentElement.lang = own;
+          document.title = receiptStrings[own].title;
+          setState({ lang: own, receipt, error: '' });
         })
         .catch(() => {
           if (!cancelled && current === generation)
