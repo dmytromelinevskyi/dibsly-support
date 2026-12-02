@@ -53,6 +53,25 @@ main#app {
   justify-content: space-between;
   gap: 12px;
 }
+/* iOS 26 Safari draws the page under its floating address bar and toolbar: the header's and the bar's backgrounds
+   run on past the screen's edges, so nothing scrolls into view above or below them (owner, 2026-12-02: «эти дырки
+   надо исправить»). */
+.top::before,
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: var(--background);
+  pointer-events: none;
+}
+.top::before {
+  bottom: 100%;
+}
+.bar::after {
+  top: 100%;
+}
 .top .brand {
   display: flex;
   align-items: center;
