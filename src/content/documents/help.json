@@ -194,7 +194,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Exchange rates."] },
-                          " The NBU rate is on the right of the On hand row, and tapping it opens «Exchange rates». It also lists 18 banks' card rates: the buy and the sell for each of your currencies. The converter counts at the NBU rate or at the bank you pick in «Rate for the converter»."
+                          " The NBU rate is on the right of the On hand row, and tapping it opens «Exchange rates». It also lists the card rates of more than 15 banks: the buy and the sell for each of your currencies. The converter counts at the NBU rate or at the bank you pick in «Rate for the converter»."
                         ]
                       },
                       {
