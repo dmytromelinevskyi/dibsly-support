@@ -78,7 +78,7 @@
                       "tag": "p",
                       "attrs": {},
                       "children": [
-                        "History with search, analytics, the plan, drafts, FOP and debts on a big screen. Changes show up in the app at once."
+                        "History with search, analytics, the plan, drafts, FOP, debts and banks’ rates on a big screen. Match a balance with the bank or split a shared expense here too. Changes show up in the app at once."
                       ]
                     },
                     {
@@ -180,7 +180,9 @@
                         {
                           "tag": "li",
                           "attrs": {},
-                          "children": ["Accounts, analytics, plan, calendar and goals"]
+                          "children": [
+                            "Accounts, analytics, plan, calendar, goals and banks’ rates"
+                          ]
                         },
                         {
                           "tag": "li",
@@ -190,6 +192,13 @@
                           ]
                         },
                         { "tag": "li", "attrs": {}, "children": ["Apple Pay and voice"] },
+                        {
+                          "tag": "li",
+                          "attrs": {},
+                          "children": [
+                            "Pay by IBAN, and your payment details and QR for getting paid"
+                          ]
+                        },
                         {
                           "tag": "li",
                           "attrs": {},
@@ -275,6 +284,7 @@
                           "attrs": {},
                           "children": ["Shared accounts and notifications from any bank"]
                         },
+                        { "tag": "li", "attrs": {}, "children": ["A short link to get paid"] },
                         {
                           "tag": "li",
                           "attrs": {},

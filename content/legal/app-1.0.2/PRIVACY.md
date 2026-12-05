@@ -1,6 +1,6 @@
 # Dibsly Privacy Policy
 
-Last updated: December 4, 2026
+Last updated: December 5, 2026
 
 Dibsly is a local-first personal finance tracker for iOS, iPadOS and macOS (the Mac app works with a Dibsly account and Dibsly Premium). A Dibsly account is optional: with it and Dibsly Premium, your data is kept in your account and on all your devices, on the website and, if you connect one, in your AI assistant (Claude, ChatGPT or Codex); you can also keep an account together with other people.
 
@@ -45,6 +45,8 @@ When you search for an investment symbol, refresh a quote, or open portfolio his
 ## Currency Rate Requests
 
 Dibsly retrieves current reference exchange rates from the National Bank of Ukraine. This request does not include account balances, transactions, plans, notes, or imported files. The provider can receive standard network metadata such as an IP address.
+
+Dibsly also shows today's card rates of Ukrainian banks. It gets them from Dibsly's server, which reads each bank's own public rates every half hour. The app's request carries no account, balances or records of yours; the server can receive standard network metadata such as an IP address.
 
 ## Sole Trader (FOP) Taxes
 

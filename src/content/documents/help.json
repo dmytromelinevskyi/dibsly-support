@@ -1,7 +1,7 @@
 {
   "route": "help.html",
   "lang": "en",
-  "head": "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Dibsly Guide</title>\n<meta name=\"description\" content=\"How to use Dibsly: Main, recording, Apple Pay and bank notifications, statements, plan, goals, debts, credits, FOP, the chat, shared accounts and backups.\">\n<meta name=\"theme-color\" content=\"#0E0C0B\">\n<link rel=\"canonical\" href=\"https://dibslyapp.com/help.html\">\n<link rel=\"alternate\" hreflang=\"uk\" href=\"https://dibslyapp.com/help-uk.html\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://dibslyapp.com/help.html\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Dibsly\">\n<meta property=\"og:title\" content=\"Dibsly Guide\">\n<meta property=\"og:description\" content=\"How to use Dibsly: Main, recording, Apple Pay and bank notifications, statements, plan, goals, debts, credits, FOP, the chat, shared accounts and backups.\">\n<meta property=\"og:url\" content=\"https://dibslyapp.com/help.html\">\n<meta property=\"og:image\" content=\"https://dibslyapp.com/assets/brand/og-en.jpg\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<link rel=\"icon\" type=\"image/png\" href=\"assets/brand/favicon.png\">\n<link rel=\"apple-touch-icon\" href=\"assets/brand/apple-touch-icon.png\">",
+  "head": "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Dibsly Guide</title>\n<meta name=\"description\" content=\"How to use Dibsly: Main, recording, Apple Pay and bank notifications, statements, paying by IBAN, plan, goals, debts, credits, FOP, the chat, shared accounts and backups.\">\n<meta name=\"theme-color\" content=\"#0E0C0B\">\n<link rel=\"canonical\" href=\"https://dibslyapp.com/help.html\">\n<link rel=\"alternate\" hreflang=\"uk\" href=\"https://dibslyapp.com/help-uk.html\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://dibslyapp.com/help.html\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Dibsly\">\n<meta property=\"og:title\" content=\"Dibsly Guide\">\n<meta property=\"og:description\" content=\"How to use Dibsly: Main, recording, Apple Pay and bank notifications, statements, paying by IBAN, plan, goals, debts, credits, FOP, the chat, shared accounts and backups.\">\n<meta property=\"og:url\" content=\"https://dibslyapp.com/help.html\">\n<meta property=\"og:image\" content=\"https://dibslyapp.com/assets/brand/og-en.jpg\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<link rel=\"icon\" type=\"image/png\" href=\"assets/brand/favicon.png\">\n<link rel=\"apple-touch-icon\" href=\"assets/brand/apple-touch-icon.png\">",
   "main": {
     "tag": "main",
     "attrs": {},
@@ -27,7 +27,7 @@
                 "tag": "p",
                 "attrs": { "class": "lead" },
                 "children": [
-                  "From the first launch to Apple Pay, bank notifications, debts, credits, FOP, brokers, investment taxes and your own ChatGPT or Claude. Short and step by step."
+                  "From the first launch to Apple Pay, bank notifications, paying by IBAN, debts, credits, FOP, brokers, investment taxes and your own ChatGPT or Claude. Short and step by step."
                 ]
               }
             ]
@@ -64,6 +64,7 @@
                 "attrs": { "href": "#statements" },
                 "children": ["Statements and monobank"]
               },
+              { "tag": "a", "attrs": { "href": "#iban" }, "children": ["Paying by IBAN"] },
               { "tag": "a", "attrs": { "href": "#brands" }, "children": ["Brands"] },
               { "tag": "a", "attrs": { "href": "#calendar" }, "children": ["Calendar"] },
               { "tag": "a", "attrs": { "href": "#plan" }, "children": ["Monthly plan"] },
@@ -185,7 +186,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["On hand"] },
-                          " — the big number at the top: your money for everyday life, cards and cash. Savings, investments and an account with Count in balance off are never in it."
+                          " — the big number at the top: your money for everyday life, cards and cash. Savings, investments and an account with Count in balance off are never in it. When part of that money is set aside for goals, the line under the total says «… of it for goals»."
                         ]
                       },
                       {
@@ -193,7 +194,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Exchange rates."] },
-                          " The NBU rate is on the right of the On hand row; tapping it opens the converter."
+                          " The NBU rate is on the right of the On hand row, and tapping it opens «Exchange rates». It also lists 18 banks' card rates: the buy and the sell for each of your currencies. The converter counts at the NBU rate or at the bank you pick in «Rate for the converter»."
                         ]
                       },
                       {
@@ -209,7 +210,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Your month"] },
-                          " — Income, Spent and Net; tapping it opens their operations. Below: Activity with drafts, then the sections you turned on: the plan, goals, the calendar, debts, credits. Debts and credits show in short only what needs your attention; the full list opens with All ›."
+                          " — Income, Spent and Net. Tapping it opens the month's page: «How the month ends» by the calendar, «The month's moments», «The month's days» with each day's spending, and «All the month's operations». Below: Activity with drafts, then the sections you turned on: the plan, goals, the calendar, debts, credits. Debts and credits show in short only what needs your attention; the full list opens with All ›."
                         ]
                       },
                       {
@@ -217,7 +218,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["+"] },
-                          " records an operation (an expense, income or a transfer), a phrase («Say it») or a receipt; «Import operations» and «Connect monobank» (or «Update from monobank») are there too. The gear at the top opens Settings, with a search at the bottom, and the avatar next to it opens Profile."
+                          " opens «Operation» (an expense, income, a transfer or a debt), «Say it», «Receipt», «Import operations» and «IBAN»: pay by IBAN or get paid. monobank is connected in Settings → Automation. The gear at the top opens Settings, with a search at the bottom, and the avatar next to it opens Profile."
                         ]
                       },
                       {
@@ -234,6 +235,14 @@
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Automation."] },
                           " Settings → Automation is one page for four sources: monobank directly, Brokers, Apple Pay and Bank notifications. The Automation row in Settings shows how many of them work, for example «2 of 4 connected». monobank and brokers record operations at once, while Apple Pay and bank notifications put drafts in Activity."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["After an update."] },
+                          " Dibsly shows «What's new» once: one new feature a page, each with a short clip. When an update brings only fixes, Dibsly shows nothing."
                         ]
                       }
                     ]
@@ -278,7 +287,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Transfers."] },
-                          " A transfer moves money between your own accounts and is never spending. Between currencies, enter what arrived; the rate comes from Currencies. Pick a person instead of an account, and it is a loan or a debt paid back."
+                          " A transfer moves money between your own accounts and is never spending. Between currencies, enter what arrived; the rate comes from Currencies. The rate reads the way your bank writes it («1 $ = 44.50 ₴»), and you can type it that way too. Pick a person instead of an account, and it is a loan or a debt paid back."
                         ]
                       },
                       {
@@ -286,7 +295,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Editing."] },
-                          " In History, tap an operation, change it and tap «Save» at the bottom; × closes without changes. Splitting an expense, repeating it, adding it to another, returning a purchase or duplicating is in «More actions». Hold an operation to change the category, duplicate, select several or delete. Selected operations can go to another category with «Move» or get a new name with «More actions» → «Rename», and the message after it has «Undo»."
+                          " In History, tap an operation, change it and tap «Save» at the bottom; × closes without changes. Splitting an expense, repeating it, adding it to another, returning a purchase or duplicating is in «More actions». A saved operation keeps its type: the «Expense · Income · Transfer» tiles are only on a new operation and a draft, and «More actions» → «Change type» changes it. Hold an operation to change the category, duplicate, select several or delete. Selected operations can go to another category with «Move» or get a new name with «More actions» → «Rename», and the message after it has «Undo»."
                         ]
                       },
                       {
@@ -305,8 +314,8 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          { "tag": "b", "attrs": {}, "children": ["Add to expense."] },
-                          " A tip paid from another card joins the expense: in the tip's card, «More actions» → «Add to expense», and pick the expense. History keeps one row for the whole sum, marked «· 2 payments», and under the sum the expense's card shows «Paid in two payments» with which account paid what. «More actions» → «Separate a payment» makes a part a separate operation again."
+                          { "tag": "b", "attrs": {}, "children": ["Part of another expense."] },
+                          " A tip paid from another card joins the expense: in the tip's card, «More actions» → «Part of another expense», and pick the expense. A new expense's card has it too. It works the other way round as well: in the expense's card, «More actions» → «Add another expense here». History keeps one row for the whole sum, marked «· 2 payments», and under the sum the expense's card shows «Paid in two payments» with which account paid what. «More actions» → «Separate a payment» makes a part a separate operation again."
                         ]
                       },
                       {
@@ -322,7 +331,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Filters."] },
-                          " In History and Analytics the filter takes several accounts and several categories at once: tick them and tap «Apply». While a filter applies, a line «Filters: …» with «Reset» stands over the search. When nothing is found, Dibsly says why: nothing in this period (then you can search all time) or nothing for these filters (then «Reset filters»)."
+                          " The period at the top of History and Analytics is picked from a list. The «Day», «Week», «Month», «Year» and «All» tiles show the periods of that kind, and each month, week or day in the list has its spending beside it. «Day» shows the month's calendar with each day's spending. Tapping a period applies it at once, and «Custom range» lets you pick your own dates. The account and category filter takes several at once: tick them and tap «Apply». An account's page has the period, «Category» and «Operation types» at its top the same way. While a filter applies, a line «Filters: …» with «Reset» stands over the search. When nothing is found, Dibsly says why: nothing in this period (then you can search all time) or nothing for these filters (then «Reset filters»)."
                         ]
                       }
                     ]
@@ -433,7 +442,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Another currency."] },
-                          " A payment in dollars on a hryvnia card is converted at the app's rate; tap the amount to enter what the bank charged. The statement later brings the exact amount."
+                          " Dibsly counts a dollar or euro payment on a hryvnia card at your bank's card rate of the moment you paid, or at the NBU rate when the bank gave none. Tap the amount to enter what the bank charged. The statement later brings the exact amount."
                         ]
                       },
                       {
@@ -568,7 +577,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "«+» on Main → «Connect monobank» (or Settings → Automation → monobank directly), and confirm the access in the mono app. Then Dibsly shows a page like a statement's: «I'll create new accounts» (or «Here's what I'll do» when a card is already in Dibsly) and a card for each account with its type and balance after import. An account in another currency gets the type «Savings»; «Change name or type» on its card changes it. At the top, «History · From the 1st of the month»: tap it to pick another period, then «Add to Dibsly». From then on transactions arrive on their own within a minute. Read-only access, no token, no passwords. Update any time: «+» → «Update from monobank». Settings → Automation → monobank directly opens «monobank connected»: each account's card has «Importing» or «Not importing», where its operations go and «Rename», then a red «Disconnect» follows the cards."
+                          "Settings → Automation → «monobank directly» → «Connect monobank», and confirm the access in the mono app. Then Dibsly shows a page like a statement's: «I'll create new accounts» (or «Here's what I'll do» when a card is already in Dibsly) and a card for each account with its type and balance after import. An account in another currency gets the type «Savings»; «Change name or type» on its card changes it. At the top, «History · From the 1st of the month»: tap it to pick another period, then «Add to Dibsly». From then on transactions arrive on their own within a minute. Read-only access, no token, no passwords. Settings → Automation → monobank directly opens «monobank connected»: each account's card has «Importing» or «Not importing», where its operations go and «Rename», then a red «Disconnect» follows the cards."
                         ]
                       }
                     ]
@@ -632,6 +641,174 @@
                         "children": [
                           "Transfers between your accounts are recognised; other cards in the statement show as accounts in «More accounts from the statement», and if a card isn't yours, choose «Not my card». A second card of the same bank becomes an account of its own, named with the card's last digits («Privat hryvnias •1234»), and a credit card's statement turns Credits on with the card's limit. Tap a new account to change its name, icon or pocket. Categories come from your history, your rules and the bank; the rest lands in «Uncategorized»."
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "attrs": { "class": "card reveal" },
+                    "children": [
+                      { "tag": "h3", "attrs": {}, "children": ["Match the bank"] },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          "The bank shows a slightly different number than Dibsly? On the account's page tap «Match the bank» (on an account connected through monobank directly it is in the «⋯» menu) and type what the bank shows now. Dibsly records the difference as one operation, «Difference with the bank»: the balance matches, and the difference stays out of spending and Analytics. It happens with a dollar card whose charge settles a day later. On the website my.dibslyapp.com «Match the bank» is in the «⋯» menu of an account's page."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "section",
+                "attrs": { "class": "section", "id": "iban" },
+                "children": [
+                  { "tag": "h2", "attrs": {}, "children": ["Paying and getting paid by IBAN"] },
+                  {
+                    "tag": "div",
+                    "attrs": { "class": "card reveal" },
+                    "children": [
+                      { "tag": "h3", "attrs": {}, "children": ["Pay by IBAN"] },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          "Any payment details: a sole trader's invoice, a utility bill, a screenshot or a Telegram message. Dibsly finds the IBAN, the amount, the purpose and the recipient's code, checks the check digits and opens your bank with the payment filled in. Free."
+                        ]
+                      },
+                      {
+                        "tag": "ol",
+                        "attrs": { "class": "steps" },
+                        "children": [
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "«+» on Main → «IBAN» → «Pay by IBAN». Tap «Paste», «Screenshot» or «Camera» (no camera on the Mac). Or in Telegram, Viber or Mail tap Share and pick Dibsly: a screenshot or an invoice's PDF can be shared the same way."
+                            ]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "Check the «Payment» card: the recipient, the amount, the IBAN, the code and the purpose. Dibsly says whose account it is: «Sole trader’s account», «Company account» or «Personal card». Tap the amount to change it."
+                            ]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "Tap «Pay in …»: your bank's app opens with the payment filled in, and you confirm it there. Pick the bank in «Bank to pay from»."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Saved payments."] },
+                          " Everyone you paid through Dibsly or kept with «Save» is in «Saved payments». «Pay» beside them fills in the last amount and purpose, and Dibsly moves a month in the purpose («December 2026») on by itself. If a known recipient's IBAN changed, the card says «The details changed since last time» before you pay. With sync, saved payments are on your iPad and Mac too."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          {
+                            "tag": "b",
+                            "attrs": {},
+                            "children": ["When the phone can't read it."]
+                          },
+                          " If the phone finds no IBAN, the AI reads the details, with your permission: 10 times a month free, 300 with Premium. The card then asks you to check every field before you pay."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Copied an IBAN?"] },
+                          " Turn on Settings → Features → «IBAN payments» → «Offer a copied IBAN». When you copy a text with an IBAN, Main offers to pay it and says whom. So that iOS doesn't ask about pasting every time, tap «Allow pasting» on the same page. Not on the Mac."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "attrs": { "class": "card reveal" },
+                    "children": [
+                      { "tag": "h3", "attrs": {}, "children": ["Get paid"] },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          "For sole traders and anyone paid to a card: a client points the camera at your QR code, and their bank opens with your details. Free."
+                        ]
+                      },
+                      {
+                        "tag": "ol",
+                        "attrs": { "class": "steps" },
+                        "children": [
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "«+» on Main → «IBAN» → «Get paid». The first time, give your IBAN: «Take from monobank» if monobank is connected, or «Paste» or «Type it in»."
+                            ]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "Without the recipient's code (RNOKPP or EDRPOU) a bank won't take the transfer. monobank doesn't give it, so Dibsly asks you to type your RNOKPP once."
+                            ]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "Show the QR code to the client. A QR code without an amount works for any payment, and «Set the amount» adds the amount to the QR code and the link."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Send or print."] },
+                          " Under the QR code, «Link» and «Details» send the payment as a message, and «Print» opens «Card to print» with the QR code for a counter: a PDF or straight to a printer. On a hryvnia account «Top up» opens the bank you top this account up from."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["An account's details."] },
+                          " The details live on the account's page, in the «Payment details» card: tapping the IBAN copies it. An account in dollars or euros has details without a QR code, since the NBU's QR codes and links are hryvnias only. Details can be kept for an account that isn't in Dibsly too: «Not an account in Dibsly»."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["My QR."] },
+                          " The «My QR» widget keeps your QR code on the Home Screen or in StandBy. The «My QR» button can go into Control Center, onto the Lock Screen or onto the Action button: one press opens the QR code."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Short link (Premium)."] },
+                          " Turn on «Keep in my account» in «Get paid» or in Settings → Features → «IBAN payments», and Dibsly sends a short link, my.dibslyapp.com/pay/…, instead of the NBU's long one. For that, the details are kept on Dibsly's server. Someone with Dibsly gets the payment filled in the app; anyone else sees a page with their bank's button, the QR code and «Copy». Links made with Premium keep opening after it ends. Turn the switch off, and the links from this device stop opening."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": ["Dibsly doesn't move money: you pay in your own bank."]
                       }
                     ]
                   }
@@ -824,7 +1001,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["What a goal is."] },
-                          " What you save for: a flat, a car, a cushion. The money stays on savings and investment accounts; the goal shows how much of it is already its."
+                          " What you save for: a flat, a car, a cushion. No money moves: a goal takes a whole account or part of an on-hand or savings account, even your main card, and shows how much is already saved."
                         ]
                       },
                       {
@@ -832,15 +1009,31 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Adding one."] },
-                          " Turn Goals on in Settings, section Features. Then «Goals» on Main → «Add goal»: the amount, the date and the accounts."
+                          " Turn Goals on in Settings, section Features. Then «Goals» on Main → «Add goal»: the amount, the date and, if you like, the accounts. Tap a goal's account: «All its money» gives it the whole account, and «How much for the goal» takes an amount."
                         ]
                       },
                       {
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          { "tag": "b", "attrs": {}, "children": ["The queue."] },
-                          " «Goals’ order» decides which goal fills first. A goal of the Reserve kind (a cushion) always fills first and stays at the bottom. Deleted a goal by mistake? «Undo» in the message puts it back."
+                          { "tag": "b", "attrs": {}, "children": ["Set aside and take back."] },
+                          " On a goal's page tap «Set aside», pick an account and an amount: that part becomes the goal's money, though it stays on the account. «Take back» returns it. From a saved income: «More actions» → «Set aside for a goal». Under On hand on Main you see «… of it for goals», and an account's page shows «Free» and «Set aside for goals»."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["How much to set aside."] },
+                          " For a goal without a date Dibsly writes «To save it up in a year: … a month», and «Set aside» opens with that amount. For a Reserve it suggests the size in «How much for the reserve»: 1, 3 or 6 months of your spending. And in the month's last days Activity offers to set aside what is left."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Priority."] },
+                          " «Goal priority» decides which goal gets the money first when several goals take it from one account. A goal of the Reserve kind (a cushion) fills first and always stays at the bottom. Deleted a goal by mistake? «Undo» in the message puts it back."
                         ]
                       }
                     ]
@@ -913,8 +1106,16 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          { "tag": "b", "attrs": {}, "children": ["A position's result."] },
-                          " In a position's card, under «Total P&L», you see what it is made of: the price, dividends and fees, and the sales when part was sold."
+                          { "tag": "b", "attrs": {}, "children": ["Profit."] },
+                          " The profit's percent at the top of the portfolio counts from the money you put in, so a deposit never looks like profit. Tap the profit to see what it is made of: the price, dividends, taxes withheld and fees. Under it are the «Unrealized» (open positions) and «Realized» (sales, dividends, fees) tiles."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Assets and accounts."] },
+                          " «Assets» shows how much of each asset you hold, and its card shows «Price now» with a chart, the result, the average price and its operations. The «Accounts» tile shows each broker's cash and securities and the year's deposits."
                         ]
                       },
                       {
@@ -922,7 +1123,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Strategy."] },
-                          " On the portfolio's page, the «Strategy» card → «Edit»: split the portfolio into blocks or single tickers with «from» and «to» shares, and Dibsly shows what to buy. The blocks sit under «Allocation». A saved or deleted block comes back with «Undo» in the message."
+                          " On the portfolio's page, the «Strategy» tile opens the strategy (it reads «Add» while there is none): split the portfolio into blocks or single tickers with «from» and «to» shares, and Dibsly shows what to buy. The blocks sit under «Allocation». A saved or deleted block comes back with «Undo» in the message."
                         ]
                       },
                       {
@@ -1264,14 +1465,14 @@
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "The first time, Dibsly asks where your brokers are: for a foreign one Dibsly counts the taxes; a Ukrainian one withholds them itself, so Dibsly leaves it out. The US tax authority's certificate and the loss from past years go in «Tax settings»."
+                              "The first time, Dibsly asks where your brokers are: for a foreign one Dibsly counts the taxes; a Ukrainian one withholds them itself, so Dibsly leaves it out. The US tax authority's certificate and the loss from past years go in Settings → Features → Investments → «Tax settings»."
                             ]
                           },
                           {
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "Paid? Record the expense in the «Investment taxes» category and Dibsly finds the payment itself. Filed the declaration? «Filed?» → «Filed»."
+                              "Once the year is over, «Pay» on the taxes page opens the amounts and payment details for the PIT and the military levy. Paid? Record the expense in the «Investment taxes» category and Dibsly finds the payment itself. Filed the declaration? «Filed?» → «Filed»."
                             ]
                           }
                         ]
@@ -1297,7 +1498,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["After taxes."] },
-                          " On Investments, under the profit — «After taxes, if sold today»: what would be left if you sold everything now. And the «Investment taxes» category also gathers every tax a broker withheld."
+                          " On Investments the «After taxes» tile shows what would be left if you sold everything today. And the «Investment taxes» category also gathers every tax a broker withheld."
                         ]
                       },
                       {
@@ -1346,7 +1547,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Record a debt."] },
-                          " First turn on «Debts» in Settings → Features: the Debts block appears on Main. Record a debt there or with + → Operation → Transfer: under «To», pick a person in the «Lend» row (under «From» it is «Borrow»). The card shows what the person owes after this transfer. A loan, a payback or a debt let go ends with the message «Saved to debts», and «Undo» in it removes what was just recorded."
+                          " First turn on «Debts» in Settings → Features: the Debts block appears on Main. Record a debt there or with + → Operation → Transfer: under «To», pick a person in the «Lend» row (under «From» it is «Borrow»). The card shows what the person owes after this transfer. A loan, a payback or a debt let go ends with the message «Saved to debts», and «Undo» in it removes what was just recorded. On the Debts page the orange «+» at the bottom right offers «Lend», «Borrow», «Split with a person» and «Returned the purchase»."
                         ]
                       },
                       {
@@ -1362,7 +1563,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Paid back."] },
-                          " On the person's page, «Paid back» or «Pay back». Money from them in a bank notification is suggested as a return; a saved income becomes one with «It is a debt paid back» in its card."
+                          " On the person's page, «Paid back» (or «Pay back» when you owe) opens with the whole debt typed in: type less for a part. Money from them in a bank notification is suggested as a return; a saved income becomes one with «It is a debt paid back» in its card."
                         ]
                       },
                       {
@@ -1370,7 +1571,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["A link to the debt."] },
-                          " Until a friend accepts the debt, «Share» sends them its link: a friend with Dibsly accepts it in their app, and every record either of you makes reaches the other to confirm. Then «Remind» sends them a notification. You both need a Dibsly account — a free one is enough."
+                          " Until a friend accepts the debt, «Share the debt» sends them its link: a friend with Dibsly accepts it in their app, and every record either of you makes reaches the other to confirm. Then «Remind» sends them a notification. You both need a Dibsly account — a free one is enough. «Send the debt history» shares this debt's history as a message."
                         ]
                       },
                       {
@@ -1378,7 +1579,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["A debt let go."] },
-                          " «Paid back» → «Money did not come to an account»: the debt closes and the sum goes to Gifts in your expenses."
+                          " In «Paid back», tap «Money didn't come: let the debt go»: the debt closes and the sum goes to your expenses, to Gifts unless you pick another category."
                         ]
                       },
                       {
@@ -1386,7 +1587,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Date, name and archive."] },
-                          " The ⋯ menu on the person's page sets or removes the pay-back date, renames the debt or sends it to the archive. Each change says what was done and has «Undo»."
+                          " «⋯» on the person's page opens «More actions»: set or remove the pay-back date, rename the debt or send it to the archive. Each change says what was done and has «Undo»."
                         ]
                       }
                     ]
@@ -1414,7 +1615,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Add one."] },
-                          " Turn on «Credits» in Settings, section Features: the Credits block appears at the bottom of Main. «All ›» in it → «+» → the kind. A mortgage or an old loan is entered by what is left on a day."
+                          " Turn on «Credits» in Settings, section Features: the Credits block appears at the bottom of Main. «All ›» in it opens Credits, and the orange «+» at the bottom right offers the kind: «New loan», «Mortgage», «Purchase in instalments», «Microloan» or «Credit card limit». A mortgage or an old loan is entered by what is left on a day."
                         ]
                       },
                       {
@@ -1430,7 +1631,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Paying and paying early."] },
-                          " On a credit's page, «Pay» splits the payment into the body and interest (an expense in «Interest and fees»). «Early» shows what a shorter term or a lower payment saves. A payment from a statement: in its card, «More actions» → «This is a credit payment»."
+                          " On a credit's page, «Make the payment» splits the payment into the body and interest (an expense in «Interest and fees»). «Pay early» shows what a shorter term or a lower payment saves. A payment from a statement: in its card, «More actions» → «This is a credit payment»."
                         ]
                       },
                       {
@@ -1473,7 +1674,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "For a 3rd-group FOP (5%, no VAT): income, the single tax, the military levy and ESV by quarter, deadlines and payment details. Free."
+                          "For a FOP of any group: 1 and 2 with a monthly tax, 3 at 5% or at 3% with VAT. Income, the single tax, the military levy and ESV, deadlines and payment details. Free."
                         ]
                       },
                       {
@@ -1481,7 +1682,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Turn it on."] },
-                          " Settings → Features → FOP: the first row is the switch. The first time you turn it on, the «FOP questionnaire» opens on two pages: who pays ESV and where you are registered, then the FOP accounts and the operations you already have. The rest you change in «FOP settings», and «Open the FOP page» takes you to the taxes and deadlines."
+                          " Settings → Features → FOP: the first row is the switch. The first time you turn it on, the «FOP questionnaire» opens on two pages: first the group, who pays ESV and where you are registered, then the FOP accounts and the operations you already have. The rest you change in «FOP settings», and «Open the FOP page» takes you to the taxes and deadlines."
                         ]
                       },
                       {
@@ -1497,7 +1698,19 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Taxes and deadlines."] },
-                          " The FOP page shows the single tax, the military levy and ESV by quarter, how much is due and by when. The deadlines are in the calendar with reminders."
+                          " The FOP page shows the single tax, the military levy and ESV: by quarter in the 3rd group, by month in groups 1–2. It also shows how much is due and by when, and the deadlines are in the calendar with reminders. Income over the group's limit Dibsly taxes at 15%."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          {
+                            "tag": "b",
+                            "attrs": {},
+                            "children": ["Group and months without taxes."]
+                          },
+                          " Change the group in «FOP settings» → «Group», and Dibsly asks from which quarter. «Months without taxes» is there too: a vacation (one a year) or an illness of 30 days or more frees a month of groups 1–2 from the tax and the levy, and military service frees any group from the tax, the levy and ESV."
                         ]
                       },
                       {
@@ -1505,7 +1718,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Paying."] },
-                          " «Show payment details» under the deadlines opens the amounts and the tax service's details for your community — every field copies with a tap. The tax's card in the calendar has «Show payment details» too, and the line «By … your accounts need» counts the FOP taxes as well."
+                          " «Pay» under the deadlines opens the amounts and the tax service's details for your community: «Copy», «QR code» and «Pay» in the bank you pick. «Every field separately» copies each field on its own. The tax's card in the calendar has «Show payment details», which opens the same page, and the line «By … your accounts need» counts the FOP taxes as well."
                         ]
                       },
                       {
@@ -1837,7 +2050,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "On hand — the total, the rates, the credit available, your accounts and the Savings, Investments and FOP tiles, as on Main. Next payment — the nearest payments from the calendar, a credit card's grace period end among them. Quick entry — an expense, voice or a receipt in one tap. On the Lock Screen — On hand and a “+” for an expense. Free, on iPhone and iPad."
+                          "On hand — the total, the rates, the credit available, your accounts and the Savings, Investments and FOP tiles, as on Main. Next payment — the nearest payments from the calendar, a credit card's grace period end among them. Quick entry — an expense, voice or a receipt in one tap. My QR — your QR code for payments by IBAN, on the Home Screen or in StandBy. On the Lock Screen — On hand and a “+” for an expense. Free, on iPhone and iPad."
                         ]
                       },
                       {
@@ -1966,6 +2179,14 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Split an expense."] },
+                          " On an expense from a shared account, the «Split» slider decides how much of it is yours and how much the other person's. Nobody can be given more than they had on the account just before the expense. With three people or more you type the amounts. On a shared account's page tap a name under the share bar to see that person's part of every expense."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
                           { "tag": "b", "attrs": {}, "children": ["Notifications."] },
                           " Dibsly tells you when someone joins or leaves a group and when a new shared account appears in it."
                         ]
@@ -2004,7 +2225,7 @@
                             },
                             "children": ["my.dibslyapp.com"]
                           },
-                          " on a computer and sign in to the same Dibsly account as in the app. History with search and drafts, analytics, accounts, debts and credits, the plan, the calendar, goals, investments with their taxes, FOP and the «Ask Dibsly» chat are there; changes show up in the app at once."
+                          " on a computer and sign in to the same Dibsly account as in the app. History with search and drafts, analytics, accounts with «Match the bank», debts and credits, the plan, the calendar, goals, investments with their taxes, FOP, the banks' rates on Main, «Split» for shared expenses and the «Ask Dibsly» chat are there; changes show up in the app at once."
                         ]
                       },
                       {
@@ -2086,7 +2307,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Ask in words: «how much did I spend on cafés this month?», «here is a statement, add it», «how much tax do I owe on last year's dividends?» — the assistant sees investment taxes too, with the same figures as the app. The assistant writes changes only after your «yes», and each can be undone in the AI journal on the website."
+                          "Ask in words: «how much did I spend on cafés this month?», «here is a statement, add it», «how much tax do I owe on last year's dividends?» — the assistant sees investment taxes too, with the same figures as the app. The assistant can also make goals and set money aside for them, split expenses and give the short payment link when «Keep in my account» is on. The assistant writes changes only after your «yes», and each can be undone in the AI journal on the website."
                         ]
                       },
                       {
@@ -2243,7 +2464,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["On your device."] },
-                          " Without an account your records stay only on this device and in your own backups. monobank, PrivatBank, UKRSIBBANK and KredoBank statements are read here; another bank's statement or another app's export is read by the AI, only with your permission."
+                          " Without an account your records stay only on this device and in your own backups. monobank, PrivatBank, UKRSIBBANK and KredoBank statements are read here; another bank's statement, another app's export or payment details the phone couldn't read are read by the AI, only with your permission."
                         ]
                       },
                       {
@@ -2251,7 +2472,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["What goes out."] },
-                          " An account and sync (Premium) keep your data on Dibsly's server. The AI works only with your consent: what an answer needs goes to OpenAI through Dibsly's server. Also NBU rates, investment quotes, monobank, connected brokers (straight from your device, the key kept only in its Keychain), your backups in iCloud or Google Drive, and anonymous usage statistics you can turn off in Preferences."
+                          " An account and sync (Premium) keep your data on Dibsly's server. The AI works only with your consent: what an answer needs goes to OpenAI through Dibsly's server. Your details for getting paid reach the server only when you turn on «Keep in my account» for the short link. Also NBU and banks' rates, investment quotes, monobank, connected brokers (straight from your device, the key kept only in its Keychain), your backups in iCloud or Google Drive, and anonymous usage statistics you can turn off in Preferences."
                         ]
                       },
                       {
@@ -2292,7 +2513,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Premium, at $2.99 a month or $29.99 a year, adds sync and shared accounts, the website, ChatGPT and Claude, notifications from any bank, AI categories and import from any other app. The limits are higher: up to 300 receipts a month (10 without Premium), up to 25 statements of other banks a month (3 in all without Premium) and up to 40 chat questions a day (20 a month without Premium)."
+                          "Premium, at $2.99 a month or $29.99 a year, adds sync and shared accounts, the website, ChatGPT and Claude, notifications from any bank, AI categories, import from any other app and the short payment link. The limits are higher: up to 300 receipts a month (10 without Premium), up to 300 payment details read by the AI a month (10 without Premium), up to 25 statements of other banks a month (3 in all without Premium) and up to 40 chat questions a day (20 a month without Premium)."
                         ]
                       },
                       {

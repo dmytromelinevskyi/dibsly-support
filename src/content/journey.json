@@ -12,7 +12,7 @@
           "tone": "hot"
         }
       ],
-      "lead": "Картки всіх банків, готівка, накопичення, інвестиції, ФОП, борги й кредити. Dibsly сам записує витрати й відповідає на питання про гроші твоїми цифрами.",
+      "lead": "Картки всіх банків, готівка, накопичення, інвестиції, ФОП, борги й кредити. Dibsly сам записує витрати, приймає оплати за IBAN і відповідає на питання про гроші твоїми цифрами.",
       "download": "Завантажити в App Store",
       "web": "Відкрити в браузері",
       "platforms": [
@@ -221,7 +221,7 @@
             "tone": "dim"
           }
         ],
-        "lead": "Позики, повернення, чек у кафе — по людях, нагадати одним натисканням. Кредити: наступний платіж, переплата й до якого числа погасити кредитку без відсотків."
+        "lead": "Позики, повернення, чек у кафе — по людях: нагадати одним натисканням, позначити «Повернули» чи пробачити. Кредити: наступний платіж, дострокова сплата й до якого числа погасити кредитку без відсотків."
       },
       {
         "id": "invest",
@@ -236,7 +236,7 @@
             "tone": "green"
           }
         ],
-        "lead": "Interactive Brokers і Freedom Finance підключаються раз, і угоди з дивідендами приходять самі. Ріст окремо від поповнень, податки для декларації пораховані. Безкоштовно."
+        "lead": "Interactive Brokers і Freedom Finance підключаються раз, і угоди з дивідендами приходять самі. Прибуток у відсотках від вкладених грошей, ціна кожного активу зараз, податки для декларації пораховані. Безкоштовно."
       },
       {
         "id": "fop",
@@ -251,7 +251,7 @@
             "tone": "hot"
           }
         ],
-        "lead": "Для 3 групи (5 %, без ПДВ): єдиний податок, військовий збір і ЄСВ рахуються самі. Строки, нагадування й реквізити для сплати. Безкоштовно."
+        "lead": "1, 2 і 3 група, з ПДВ і без: єдиний податок, військовий збір і ЄСВ рахуються самі, разом із 15 % з перевищення ліміту. Строки, нагадування й реквізити для сплати. Безкоштовно."
       },
       {
         "id": "together",
@@ -262,7 +262,7 @@
             "tone": ""
           }
         ],
-        "lead": "Спільні накопичення й цілі для пари чи сімʼї: видно внесок кожного. Вистачить Premium в одного."
+        "lead": "Спільні рахунки, накопичення й цілі для пари чи сімʼї: видно внесок кожного, а спільну витрату легко розподілити. Вистачить Premium в одного."
       }
     ],
     "scroll": "Гортай",
@@ -282,7 +282,7 @@
           "tone": "hot"
         }
       ],
-      "lead": "Cards from every bank, cash, savings, investments, your FOP, debts and credits. Dibsly records your spending and answers your money questions in your own figures.",
+      "lead": "Cards from every bank, cash, savings, investments, your FOP, debts and credits. Dibsly records your spending, takes payments by IBAN and answers your money questions in your own figures.",
       "download": "Download on the App Store",
       "web": "Open in a browser",
       "platforms": [
@@ -496,7 +496,7 @@
             "tone": "dim"
           }
         ],
-        "lead": "Loans, paybacks, the café receipt: by person, a reminder in one tap. Credits: the next payment, the overpayment and the day to pay a credit card back without interest."
+        "lead": "Loans, paybacks, the café bill: by person. Remind in one tap, mark it Paid back or let it go. Credits: the next payment, paying early and the day to pay a credit card back without interest."
       },
       {
         "id": "invest",
@@ -511,7 +511,7 @@
             "tone": "green"
           }
         ],
-        "lead": "Connect Interactive Brokers or Freedom Finance once, and trades and dividends come by themselves. Growth apart from deposits, taxes for the declaration worked out. Free."
+        "lead": "Connect Interactive Brokers or Freedom Finance once, and trades and dividends come by themselves. Profit as a share of the money you put in, each asset's price now, taxes for the declaration worked out. Free."
       },
       {
         "id": "fop",
@@ -526,7 +526,7 @@
             "tone": "hot"
           }
         ],
-        "lead": "For the 3rd group (5 %, no VAT): the single tax, military levy and ESV work themselves out. Deadlines, reminders and payment details. Free."
+        "lead": "Groups 1, 2 and 3, with VAT or without: the single tax, military levy and ESV work themselves out, the 15 % over the limit too. Deadlines, reminders and payment details. Free."
       },
       {
         "id": "together",
@@ -537,7 +537,7 @@
             "tone": ""
           }
         ],
-        "lead": "Shared savings and goals for a couple or a family: everyone’s part in view. One Premium is enough."
+        "lead": "Shared accounts, savings and goals for a couple or a family: everyone's part in view, and a shared expense is easy to split. One Premium is enough."
       }
     ],
     "scroll": "Scroll",

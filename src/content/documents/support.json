@@ -247,10 +247,17 @@
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "Accounts, analytics, monthly plan, bill calendar and goals"
+                              "Accounts, analytics, monthly plan, bill calendar, goals and banks’ rates"
                             ]
                           },
                           { "tag": "li", "attrs": {}, "children": ["Debts, credits and FOP"] },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
+                              "Pay by IBAN, and your payment details and QR for getting paid"
+                            ]
+                          },
                           {
                             "tag": "li",
                             "attrs": {},
@@ -361,6 +368,7 @@
                               }
                             ]
                           },
+                          { "tag": "li", "attrs": {}, "children": ["A short link to get paid"] },
                           {
                             "tag": "li",
                             "attrs": {},
@@ -492,7 +500,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "monobank, PrivatBank, UKRSIBBANK and KredoBank statements, and the FOP statements of PrivatBank and UKRSIBBANK, are read by Dibsly itself, on your device; the file is never uploaded. A statement opens from “+” on Main → “Import operations”. monobank can also be connected directly, in one tap: “+” on Main → “Connect monobank”. Read-only access, no token."
+                          "monobank, PrivatBank, UKRSIBBANK and KredoBank statements, and the FOP statements of PrivatBank and UKRSIBBANK, are read by Dibsly itself, on your device; the file is never uploaded. A statement opens from “+” on Main → “Import operations”. monobank can also be connected directly, in one tap: Settings → “Automation” → monobank → “Connect monobank”. Read-only access, no token."
                         ]
                       },
                       {
@@ -571,7 +579,7 @@
                         "tag": "p",
                         "attrs": { "class": "muted" },
                         "children": [
-                          "Rates come from the National Bank of Ukraine, quotes from Nasdaq and Yahoo Finance; these requests carry none of your records. All the details are in the ",
+                          "Official rates come from the National Bank of Ukraine, banks’ rates from their own public sources through Dibsly’s server, quotes from Nasdaq and Yahoo Finance; these requests carry none of your records. All the details are in the ",
                           {
                             "tag": "a",
                             "attrs": { "href": "privacy.html" },
