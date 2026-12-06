@@ -1,6 +1,6 @@
 # Dibsly Terms of Use
 
-Last updated: November 17, 2026
+Last updated: December 6, 2026
 
 These terms are shown in the app (Settings → Documents → Terms of Use) in English, Ukrainian and Russian. This file is the English source; keep both in step and raise `TermsOfUse.version` in the app with every change.
 
@@ -30,7 +30,7 @@ Statements, monobank sync, Apple Pay, bank notifications and receipts can be inc
 
 ## Premium
 
-Dibsly Premium adds sync of your account across your devices, the website and your AI assistant, Dibsly on the Mac, shared accounts (one member's Premium is enough for everyone in it), bank notifications of any bank read by the AI (iOS 27 or later), AI categorization, up to 300 receipts and up to 25 statements of other banks a month, importing other money apps' exports, voice entry with the AI and more questions in the chat; everything else, including Investments with broker connections and investment taxes, goals and the account itself, is free. Premium is monthly or yearly at the price the App Store shows before you buy (in your country's currency); it is an auto-renewing subscription bought through Apple. Each period renews, unless you cancel at least 24 hours before it ends. Manage or cancel it in iOS Settings → your name → Subscriptions (on a Mac: System Settings → your name → Media & Purchases → Subscriptions); refunds are handled by Apple. Apple’s Standard License Agreement also applies.
+Dibsly Premium adds sync of your account across your devices, the website and your AI assistant, Dibsly on the Mac, shared accounts (one member's Premium is enough for everyone in it), bank notifications of any bank read by the AI (iOS 27 or later), AI categorization, up to 300 receipts and up to 25 statements of other banks a month, importing other money apps' exports, voice entry with the AI and more questions in the chat; everything else, including Investments with broker connections and investment taxes, goals and the account itself, is free. Premium is monthly or yearly at the price the App Store shows before you buy (in your country's currency); it is an auto-renewing subscription bought through Apple, with a 7-day free trial for new subscribers where the App Store offers it. The trial turns into a paid subscription, and each period renews, unless you cancel at least 24 hours before it ends. An AI assistant connected for the first time to an account that never had Premium works with it, and the website opens, free for 7 days, once per account; after that they need Premium. Manage or cancel it in iOS Settings → your name → Subscriptions (on a Mac: System Settings → your name → Media & Purchases → Subscriptions); refunds are handled by Apple. Apple’s Standard License Agreement also applies.
 
 ## No warranty
 
