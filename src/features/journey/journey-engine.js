@@ -502,31 +502,30 @@ export async function startJourney(root, { lang, reduced }) {
       hand = null;
     // Analytics' Flow, Trends and Capital tabs, x in points (their widths follow the language's words).
     var tabs = (screen.getAttribute('data-tabs') || '161,244,337').split(',').map(Number);
-    // What sits elsewhere on the English frames (points, measured on the captures); the rest is the same for both:
-    // «Борги» on Main's long strip, how far the chat scrolls from its top, its «Нова витрата» card, the left and
-    // width of «Нагадати», step 01's two drafts (top, height) and the first one's ✓, the chat's «Зберегти» and its
-    // «Збережено» row (y; the English «Activity» title takes two lines, the chat's card sits lower).
+    // What sits elsewhere on the English frames (points, measured on the captures of 2026-12-06); the rest is the same
+    // for both: where Main's long strip stands when f-main-money comes in (its top at 120 − debts), how far the chat
+    // scrolls from its top, its «Нова витрата» card, step 01's new draft (top, height: each one lands at the top of
+    // «Активність», under the month's «Відкласти» tip) and the ✓ of the first one, the chat's «Зберегти» and its
+    // «Збережено» row (y; the chat's card sits lower in English).
     var spot =
       lang === 'en'
         ? {
-            debts: 1075.9,
+            debts: 963.7,
             chat: 106.7,
             card: 416,
-            remind: [47, 144],
-            row1: [558, 49],
-            row2: [612, 50],
-            tick: 583,
+            row1: [602, 52],
+            row2: [602, 52],
+            tick: 682,
             save: 559,
             saved: 567,
           }
         : {
-            debts: 1075.9,
+            debts: 963.7,
             chat: 128.7,
             card: 395,
-            remind: [31, 162],
-            row1: [543, 47],
-            row2: [597, 46],
-            tick: 565,
+            row1: [602, 52],
+            row2: [602, 52],
+            tick: 682,
             save: 537,
             saved: 545,
           };
@@ -871,9 +870,9 @@ export async function startJourney(root, { lang, reduced }) {
         tl.call(startLoop, null, 0.9);
       },
       // A purchase with Apple Pay waits in «Активність»; one tap saves it and «Витрачено» grows.
-      // «Активність» starts empty (the live Main is a-d0's state, so its first frame comes in unseen); Apple Pay's
-      // notification brings a draft, a bank's push a second one; the ✓ on the first saves it: it leaves, the toast
-      // says so and «Витрачено» grows (owner, task 17).
+      // «Активність» starts without payments (the live Main is a-d0's state, so its first frame comes in unseen); Apple
+      // Pay's notification brings a draft, a bank's push a second one above it; the ✓ on the first (now the lower row)
+      // saves it: it leaves, the toast says so and «Витрачено» grows (owner, task 17).
       auto: function (tl) {
         if (current === live) {
           tl.to(strip, { y: 0, duration: 0.9, ease: 'power2.inOut' }, 0);
@@ -906,7 +905,7 @@ export async function startJourney(root, { lang, reduced }) {
         show(tl, 'a-d2-saved', 'soft', 9.35);
         release(tl, 9.9);
         toast(tl, 'auto', 9.8, 12.2);
-        mark(tl, 146, 418, 104, 46, 10.2, 2.0);
+        mark(tl, 146, 400, 104, 42, 10.2, 2.0);
       },
       // «+» → «Операція» → 8, 5 → «Вибери категорію» → «Кафе й ресторани»: saved.
       plus: function (tl) {
@@ -976,17 +975,19 @@ export async function startJourney(root, { lang, reduced }) {
         show(tl, 'c-goals', 'push', 3.3);
         mark(tl, 66, 366, 236, 28, 4.2, 2.2);
       },
-      // Savings shared with Настя: the shares, the shared goal, then down to the accounts: whose, and the shared one.
+      // Savings shared with Настя: this month's «з них Настя», the parts under «Де лежать», then down to the accounts:
+      // «Разом · Мої · Настя» and the shared «Відпустка разом». The scroll stops above Dibsly's button (700), which
+      // stays where it is.
       together: function (tl) {
         show(tl, 'i-savings', 'push', 0);
-        mark(tl, 16, 200, 370, 80, 0.9, 1.8);
-        mark(tl, 24, 464, 364, 68, 3.1, 1.8);
-        scroll(tl, 'i-savings-accounts', 5.3, 383.8, 108, 874);
-        mark(tl, 24, 512, 354, 48, 6.4, 1.8);
-        mark(tl, 22, 764, 358, 52, 8.6, 1.8);
+        mark(tl, 12, 176, 372, 26, 0.9, 1.8);
+        mark(tl, 24, 604, 354, 72, 3.1, 1.8);
+        scroll(tl, 'i-savings-accounts', 5.3, 228.5, 108, 700);
+        mark(tl, 28, 445, 346, 46, 6.4, 1.8);
+        mark(tl, 22, 707, 358, 46, 8.6, 1.8);
       },
-      // Main scrolls down to «Борги» and «Кредити» (the strip stops where they stand on the frame), one mark each;
-      // Саша's debt with «Нагадати», back, then all the credits.
+      // Main scrolls down to its end (the strip stops where f-main-money stands), «Борги» and «Кредити» one mark each;
+      // Саша's debt from the calendar's «Саша має повернути борг» with «Нагадати», back, then all the credits.
       money: function (tl) {
         stopLoop();
         tl.set(
@@ -1012,28 +1013,28 @@ export async function startJourney(root, { lang, reduced }) {
           0.4
         );
         show(tl, 'f-main-money', 'fade', 1.8);
-        mark(tl, 14, 114, 374, 263, 2.5, 1.4);
-        mark(tl, 14, 397, 374, 332, 4.4, 1.4);
-        tap(tl, 170, 291, 6.6);
+        mark(tl, 14, 334, 374, 156, 2.5, 1.4);
+        mark(tl, 14, 506, 374, 114, 4.4, 1.4);
+        tap(tl, 170, 290, 6.6);
         show(tl, 'f-debt', 'push', 6.75);
-        mark(tl, spot.remind[0], 331, spot.remind[1], 60, 7.6, 1.6);
+        mark(tl, 16, 333, 181, 66, 7.6, 1.6);
         tap(tl, 38, 84, 10.0);
         show(tl, 'f-main-money', 'pop', 10.15);
-        tap(tl, 352, 423, 11.4);
+        tap(tl, 353, 535, 11.4);
         show(tl, 'f-credits', 'push', 11.55);
         release(tl, 12.0);
       },
       invest: function (tl) {
         show(tl, 'c-invest', 'push', 0);
-        // «Загальний результат … +32,67 %» (its line 198–211.5 points on the frames, «Нереалізовано» from 221.5).
-        mark(tl, 10, 192, 362, 26, 0.9, 2.4);
+        // «Прибуток +2 263,71 USD · +25,2%» (its line 197.5–211 points on the frames, the three tiles from 225).
+        mark(tl, 10, 191, 290, 26, 0.9, 2.4);
       },
       fop: function (tl) {
         show(tl, 'c-fop', 'push', 0);
-        // «До сплати … до 19 лист.», then «Найближчі строки»' second row, «ЄП і ВЗ за III кв. 16 290,00 ₴»
-        // (between its lines at 374.5 and 419 points on the frames).
+        // «До сплати за IV кв. … до 19 лют. 2027», then «Декларація і податки · 9 лют. 2027» (its row 344–391.5
+        // points on the frames, «Сплатити» under it).
         mark(tl, 10, 117, 300, 107, 0.9, 2.0);
-        mark(tl, 24, 376, 356, 42, 3.2, 2.0);
+        mark(tl, 18, 345, 366, 46, 3.2, 2.0);
       },
     };
 

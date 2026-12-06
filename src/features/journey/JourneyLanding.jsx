@@ -118,7 +118,7 @@ export default function JourneyLanding({ lang }) {
                         src={asset(`${lang}-main-empty.jpg`)}
                         alt={data.stripAlt}
                         width="750"
-                        height="3249"
+                        height="2874"
                         fetchPriority="high"
                       />
                       <div className="ios-top" aria-hidden="true">

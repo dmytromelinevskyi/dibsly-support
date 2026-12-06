@@ -45,7 +45,7 @@
     "frames": [
       {
         "name": "a-d0",
-        "alt": "Головна: «Активність» порожня"
+        "alt": "Головна: в «Активності» ще немає платежів"
       },
       {
         "name": "a-d1",
@@ -61,7 +61,7 @@
       },
       {
         "name": "b-plus",
-        "alt": "Меню плюса: операція, голос, чек"
+        "alt": "Меню плюса: операція, голос, чек, імпорт, IBAN"
       },
       {
         "name": "b-form",
@@ -105,11 +105,11 @@
       },
       {
         "name": "c-invest",
-        "alt": "Портфель з історією вартості"
+        "alt": "Портфель: вартість, прибуток та історія вартості"
       },
       {
         "name": "c-fop",
-        "alt": "ФОП: до сплати й найближчі строки"
+        "alt": "ФОП: до сплати, декларація й податки, «Сплатити»"
       },
       {
         "name": "d-analytics",
@@ -141,15 +141,15 @@
       },
       {
         "name": "i-savings",
-        "alt": "Заощадження: частки твоя й Насті, спільна ціль «Відпустка»"
+        "alt": "Заощадження: як росли, частки твоя й Насті"
       },
       {
         "name": "i-savings-accounts",
-        "alt": "Рахунки заощаджень: разом, ти, Настя"
+        "alt": "Рахунки заощаджень: разом, мої, Насті й спільна «Відпустка разом»"
       },
       {
         "name": "f-main-money",
-        "alt": "Головна: борги й кредити"
+        "alt": "Головна: календар, борги й кредити"
       },
       {
         "name": "f-debt",
@@ -315,7 +315,7 @@
     "frames": [
       {
         "name": "a-d0",
-        "alt": "Main: Activity is empty"
+        "alt": "Main: no payments in Activity yet"
       },
       {
         "name": "a-d1",
@@ -331,7 +331,7 @@
       },
       {
         "name": "b-plus",
-        "alt": "The plus menu: operation, voice, receipt"
+        "alt": "The plus menu: operation, voice, receipt, import, IBAN"
       },
       {
         "name": "b-form",
@@ -375,11 +375,11 @@
       },
       {
         "name": "c-invest",
-        "alt": "The portfolio with its value history"
+        "alt": "The portfolio: its value, profit and value history"
       },
       {
         "name": "c-fop",
-        "alt": "FOP: tax to pay and the next deadlines"
+        "alt": "FOP: tax to pay, the return and taxes, Pay"
       },
       {
         "name": "d-analytics",
@@ -411,15 +411,15 @@
       },
       {
         "name": "i-savings",
-        "alt": "Savings: your and Nastya’s parts, the shared goal “A holiday”"
+        "alt": "Savings: how they grew, your and Nastya’s parts"
       },
       {
         "name": "i-savings-accounts",
-        "alt": "Savings accounts: together, yours, Nastya’s"
+        "alt": "Savings accounts: together, mine, Nastya’s and the shared “Holiday together”"
       },
       {
         "name": "f-main-money",
-        "alt": "Main: debts and credits"
+        "alt": "Main: calendar, debts and credits"
       },
       {
         "name": "f-debt",
