@@ -148,16 +148,32 @@
         "alt": "Рахунки заощаджень: разом, мої, Насті й спільна «Відпустка разом»"
       },
       {
-        "name": "f-main-money",
-        "alt": "Головна: календар, борги й кредити"
+        "name": "p-main",
+        "alt": "Головна з «Активністю» і планом"
       },
       {
-        "name": "f-debt",
-        "alt": "Борг Саші з кнопкою «Нагадати»"
+        "name": "p-plus",
+        "alt": "Меню плюса: операція, голос, чек, імпорт, IBAN"
       },
       {
-        "name": "f-credits",
-        "alt": "Усі кредити й кредитні картки"
+        "name": "p-iban",
+        "alt": "IBAN: оплатити за IBAN або отримати оплату"
+      },
+      {
+        "name": "p-pay",
+        "alt": "Оплатити за IBAN: вставити реквізити чи скриншот"
+      },
+      {
+        "name": "p-filled",
+        "alt": "Оплата, заповнена з реквізитів: отримувач, 12 000 ₴, IBAN і призначення"
+      },
+      {
+        "name": "p-get",
+        "alt": "Отримати оплату: на який рахунок"
+      },
+      {
+        "name": "p-qr",
+        "alt": "QR для оплати на monobank"
       }
     ],
     "fx": {
@@ -209,19 +225,20 @@
         "note": "Про налаштування питай без ліміту, про гроші — 20 питань на місяць безкоштовно."
       },
       {
-        "id": "money",
-        "kicker": "03 · Борги й кредити",
+        "id": "pay",
+        "kicker": "03 · Оплата за IBAN",
         "title": [
           {
-            "text": "Хто кому винен.",
+            "text": "Скинули реквізити.",
             "tone": ""
           },
           {
-            "text": "І нагадування.",
-            "tone": "dim"
+            "text": "Оплатив за хвилину.",
+            "tone": "hot"
           }
         ],
-        "lead": "Позики, повернення, чек у кафе — по людях: нагадати одним натисканням, позначити «Повернули» чи пробачити. Кредити: наступний платіж, дострокова сплата й до якого числа погасити кредитку без відсотків."
+        "lead": "Встав повідомлення з IBAN, фото чи PDF рахунку — Dibsly сам заповнить отримувача, суму й призначення та відкриє твій банк. А в «Отримати оплату» є QR і коротке посилання, щоб заплатили тобі.",
+        "tags": ["Скопійований IBAN", "Фото й PDF рахунку", "Мій QR", "Коротке посилання · Premium"]
       },
       {
         "id": "invest",
@@ -418,16 +435,32 @@
         "alt": "Savings accounts: together, mine, Nastya’s and the shared “Holiday together”"
       },
       {
-        "name": "f-main-money",
-        "alt": "Main: calendar, debts and credits"
+        "name": "p-main",
+        "alt": "Main with Activity and the plan"
       },
       {
-        "name": "f-debt",
-        "alt": "Sasha’s debt with Remind"
+        "name": "p-plus",
+        "alt": "The plus menu: operation, voice, receipt, import, IBAN"
       },
       {
-        "name": "f-credits",
-        "alt": "All credits and credit cards"
+        "name": "p-iban",
+        "alt": "IBAN: pay by IBAN or get paid"
+      },
+      {
+        "name": "p-pay",
+        "alt": "Pay by IBAN: paste the details or a screenshot"
+      },
+      {
+        "name": "p-filled",
+        "alt": "The payment filled from the details: recipient, ₴12,000, IBAN and purpose"
+      },
+      {
+        "name": "p-get",
+        "alt": "Get paid: to which account"
+      },
+      {
+        "name": "p-qr",
+        "alt": "A QR code to pay into monobank"
       }
     ],
     "fx": {
@@ -484,19 +517,20 @@
         "note": "Questions about settings: no limit. About money: 20 a month free."
       },
       {
-        "id": "money",
-        "kicker": "03 · Debts and credits",
+        "id": "pay",
+        "kicker": "03 · Pay by IBAN",
         "title": [
           {
-            "text": "Who owes whom.",
+            "text": "Got the details.",
             "tone": ""
           },
           {
-            "text": "And reminders.",
-            "tone": "dim"
+            "text": "Paid in a minute.",
+            "tone": "hot"
           }
         ],
-        "lead": "Loans, paybacks, the café bill: by person. Remind in one tap, mark it Paid back or let it go. Credits: the next payment, paying early and the day to pay a credit card back without interest."
+        "lead": "Paste a message with an IBAN, a photo or a PDF of a bill: Dibsly fills in the recipient, the sum and the purpose and opens your bank. And Get paid has a QR code and a short link, so others can pay you.",
+        "tags": ["A copied IBAN", "A bill’s photo or PDF", "My QR code", "Short link · Premium"]
       },
       {
         "id": "invest",

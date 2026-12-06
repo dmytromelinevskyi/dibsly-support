@@ -17,9 +17,13 @@ const used = new Set([
   'c-invest',
   'i-savings',
   'i-savings-accounts',
-  'f-main-money',
-  'f-debt',
-  'f-credits',
+  'p-main',
+  'p-plus',
+  'p-iban',
+  'p-pay',
+  'p-filled',
+  'p-get',
+  'p-qr',
   'c-fop',
 ]);
 const asset = (name) => `/assets/journey/${name}`;

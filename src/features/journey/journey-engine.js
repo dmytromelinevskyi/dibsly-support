@@ -503,14 +503,13 @@ export async function startJourney(root, { lang, reduced }) {
     // Analytics' Flow, Trends and Capital tabs, x in points (their widths follow the language's words).
     var tabs = (screen.getAttribute('data-tabs') || '161,244,337').split(',').map(Number);
     // What sits elsewhere on the English frames (points, measured on the captures of 2026-12-06); the rest is the same
-    // for both: where Main's long strip stands when f-main-money comes in (its top at 120 − debts), how far the chat
-    // scrolls from its top, its «Нова витрата» card, step 01's new draft (top, height: each one lands at the top of
+    // for both: how far the chat scrolls from its top, its «Нова витрата» card, step 01's new draft (top, height: each one lands at the top of
     // «Активність», under the month's «Відкласти» tip) and the ✓ of the first one, the chat's «Зберегти» and its
-    // «Збережено» row (y; the chat's card sits lower in English).
+    // «Збережено» row (y; the chat's card sits lower in English), and the ФОП's «До сплати» block and «Декларація і
+    // податки» row ([top, height]: the English ФОП is a Pro Max frame, pushed from Main, 2026-12-06).
     var spot =
       lang === 'en'
         ? {
-            debts: 963.7,
             chat: 106.7,
             card: 416,
             row1: [602, 52],
@@ -518,9 +517,10 @@ export async function startJourney(root, { lang, reduced }) {
             tick: 682,
             save: 559,
             saved: 567,
+            due: [110, 92],
+            taxes: [316, 42],
           }
         : {
-            debts: 963.7,
             chat: 128.7,
             card: 395,
             row1: [602, 52],
@@ -528,6 +528,8 @@ export async function startJourney(root, { lang, reduced }) {
             tick: 682,
             save: 537,
             saved: 545,
+            due: [117, 107],
+            taxes: [345, 46],
           };
 
     function travel() {
@@ -570,7 +572,17 @@ export async function startJourney(root, { lang, reduced }) {
     }
     // A rising sheet is cut along its own top edge on its frame (the points measured on the captures, the corners'
     // radius 40), so it rides exactly as it lands: no step when the whole frame comes in (owner: it jumped ~7 px).
-    var sheetTops = { 'b-form': 61.5, 'b-cats': 71.5, 'c-chat-top': 61.5, 'h-payment': 61.5 };
+    var sheetTops = {
+      'b-form': 61.5,
+      'b-cats': 71.5,
+      'c-chat-top': 61.5,
+      'h-payment': 61.5,
+      // The IBAN step's sheets, on the Pro Max frames scaled to 402 points: the first over Main, the QR over it.
+      'p-pay': 57.5,
+      'p-filled': 57.5,
+      'p-get': 57.5,
+      'p-qr': 65.5,
+    };
     function sheetEdge(name) {
       return function () {
         var pt = screen.offsetWidth / 402,
@@ -986,43 +998,37 @@ export async function startJourney(root, { lang, reduced }) {
         mark(tl, 28, 445, 346, 46, 6.4, 1.8);
         mark(tl, 22, 707, 358, 46, 8.6, 1.8);
       },
-      // Main scrolls down to its end (the strip stops where f-main-money stands), «Борги» and «Кредити» one mark each;
-      // Саша's debt from the calendar's «Саша має повернути борг» with «Нагадати», back, then all the credits.
-      money: function (tl) {
-        stopLoop();
-        tl.set(
-          strip,
-          {
-            y: function () {
-              return -travel() + 260;
-            },
-          },
-          0
-        );
-        show(tl, 'live', 'fade', 0);
-        tl.to(
-          strip,
-          {
-            y: function () {
-              var pt = screen.offsetWidth / 402;
-              return (120 - spot.debts) * pt - strip.offsetTop;
-            },
-            duration: 1.4,
-            ease: 'power2.inOut',
-          },
-          0.4
-        );
-        show(tl, 'f-main-money', 'fade', 1.8);
-        mark(tl, 14, 334, 374, 156, 2.5, 1.4);
-        mark(tl, 14, 506, 374, 114, 4.4, 1.4);
-        tap(tl, 170, 290, 6.6);
-        show(tl, 'f-debt', 'push', 6.75);
-        mark(tl, 16, 333, 181, 66, 7.6, 1.6);
-        tap(tl, 38, 84, 10.0);
-        show(tl, 'f-main-money', 'pop', 10.15);
-        tap(tl, 353, 535, 11.4);
-        show(tl, 'f-credits', 'push', 11.55);
-        release(tl, 12.0);
+      // Pay by IBAN (owner, 2026-12-06: «Оплата за IBAN» in place of «Хто кому винен»; debts and credits are in the
+      // gallery). Main → «+» → IBAN → «Оплатити за IBAN» → «Вставити»: the payment fills itself (recipient and sum,
+      // then IBAN, ІПН and purpose, then «Оплатити»); closed, and «+» → IBAN → «Отримати оплату» → monobank's QR.
+      // The p-* frames are an iPhone 17 Pro Max's (440 points wide), so their points here are scaled to 402.
+      pay: function (tl) {
+        show(tl, 'p-main', 'fade', 0);
+        tap(tl, 334, 806, 1.2);
+        show(tl, 'p-plus', 'fade', 1.35);
+        tap(tl, 206, 737, 2.4);
+        show(tl, 'p-iban', 'soft', 2.55);
+        tap(tl, 250, 684, 3.6);
+        show(tl, 'p-pay', 'sheet', 3.75);
+        mark(tl, 15, 131, 366, 94, 4.6, 1.5);
+        tap(tl, 106, 281, 6.4);
+        show(tl, 'p-filled', 'soft', 6.55);
+        release(tl, 7.0);
+        mark(tl, 15, 135, 367, 147, 7.3, 1.6);
+        mark(tl, 15, 297, 367, 167, 9.1, 1.6);
+        mark(tl, 15, 781, 371, 45, 10.9, 1.4);
+        tap(tl, 39, 96, 12.7);
+        show(tl, 'p-main', 'drop', 12.85);
+        tap(tl, 334, 806, 13.9);
+        show(tl, 'p-plus', 'fade', 14.05);
+        tap(tl, 206, 737, 14.9);
+        show(tl, 'p-iban', 'soft', 15.05);
+        tap(tl, 250, 737, 16.0);
+        show(tl, 'p-get', 'sheet', 16.15);
+        tap(tl, 200, 197, 17.4);
+        show(tl, 'p-qr', 'sheet', 17.55);
+        release(tl, 18.0);
+        mark(tl, 15, 200, 371, 346, 18.4, 2.2);
       },
       invest: function (tl) {
         show(tl, 'c-invest', 'push', 0);
@@ -1033,8 +1039,8 @@ export async function startJourney(root, { lang, reduced }) {
         show(tl, 'c-fop', 'push', 0);
         // «До сплати за IV кв. … до 19 лют. 2027», then «Декларація і податки · 9 лют. 2027» (its row 344–391.5
         // points on the frames, «Сплатити» under it).
-        mark(tl, 10, 117, 300, 107, 0.9, 2.0);
-        mark(tl, 18, 345, 366, 46, 3.2, 2.0);
+        mark(tl, 10, spot.due[0], 300, spot.due[1], 0.9, 2.0);
+        mark(tl, 18, spot.taxes[0], 366, spot.taxes[1], 3.2, 2.0);
       },
     };
 
