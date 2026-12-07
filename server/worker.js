@@ -69,12 +69,12 @@ async function video(request, env) {
 const APP_STORE = "https://apps.apple.com/app/apple-store/id6765870838";
 const LINK_ROBOTS = /facebookexternalhit|facebot|twitterbot|telegrambot|whatsapp|slackbot|discordbot|linkedinbot|skypeuripreview|viber|pinterest|redditbot|applebot|embedly|iframely|vkshare|googlebot|bingbot/i;
 const APP_TEXT = {
-  uk: { title: "Dibsly: знаю, куди поділися твої гроші", site: "https://dibslyapp.com/",
+  uk: { title: "Dibsly: гроші з розумом", site: "https://dibslyapp.com/",
     description: "Усі банки, Apple Pay, готівка, цілі, інвестиції, ФОП, борги й кредити на iPhone, iPad і Mac.",
-    alt: "Dibsly. Знаю, куди поділися твої гроші.", open: "Відкрити в App Store" },
-  en: { title: "Dibsly: I know where your money went", site: "https://dibslyapp.com/en.html",
+    alt: "Dibsly. Гроші з розумом.", open: "Відкрити в App Store" },
+  en: { title: "Dibsly: money, with a brain", site: "https://dibslyapp.com/en.html",
     description: "Every bank, Apple Pay, cash, goals, investments, debts and loans on iPhone, iPad and Mac.",
-    alt: "Dibsly. I know where your money went.", open: "Open in the App Store" },
+    alt: "Dibsly. Money, with a brain.", open: "Open in the App Store" },
 };
 
 function appLink(url, request) {
@@ -89,7 +89,7 @@ function appLink(url, request) {
     const apple = /iPhone|iPad|iPod|Macintosh/.test(agent);
     return new Response(null, { status: 302, headers: { ...headers, Location: apple ? store : text.site } });
   }
-  const image = `https://dibslyapp.com/assets/brand/og-${lang}.jpg`;
+  const image = `https://dibslyapp.com/assets/brand/og-${lang}-2026-12.jpg`;
   const page = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <title>${escape(text.title)}</title>
 <meta name="description" content="${escape(text.description)}">
