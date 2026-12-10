@@ -106,3 +106,25 @@ test('statement videos answer byte ranges for the iPhone player', async () => {
   );
   assert.equal(outside.status, 416);
 });
+test('the short link counts a person once per click, never a robot or a HEAD', async () => {
+  const sent = [];
+  const waited = [];
+  const env = { SYNC: { fetch: async (url, init) => { sent.push([url, JSON.parse(init.body)]); return new Response('{}'); } } };
+  const ctx = { waitUntil: (promise) => waited.push(promise) };
+  const open = (path, agent, method = 'GET') =>
+    worker.fetch(new Request(`https://dibslyapp.com${path}`, { method, headers: { 'User-Agent': agent } }), env, ctx);
+  const iphone = await open('/app?ct=threads-12', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari');
+  assert.equal(iphone.status, 302);
+  assert.match(iphone.headers.get('location'), /ct=threads-12/);
+  await open('/en/app', 'Mozilla/5.0 (Linux; Android 15) Chrome/130');
+  await open('/app?ct=ig', 'Mozilla/5.0 (Windows NT 10.0) Chrome/130');
+  await open('/app?ct=x', 'TelegramBot (like TwitterBot)');
+  await open('/app?ct=x', 'Mozilla/5.0 (compatible; AhrefsBot/7.0)');
+  await open('/app?ct=x', 'Mozilla/5.0 (iPhone) Safari', 'HEAD');
+  await Promise.all(waited);
+  assert.deepEqual(sent, [
+    ['https://dibsly-sync/v1/site/click', { ct: 'threads-12', target: 'appstore', platform: 'iphone', language: 'uk' }],
+    ['https://dibsly-sync/v1/site/click', { ct: 'site-app', target: 'site', platform: 'android', language: 'en' }],
+    ['https://dibsly-sync/v1/site/click', { ct: 'ig', target: 'site', platform: 'desktop', language: 'uk' }],
+  ]);
+});

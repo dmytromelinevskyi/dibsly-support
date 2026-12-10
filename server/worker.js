@@ -77,7 +77,28 @@ const APP_TEXT = {
     alt: "Dibsly. Money, with a brain.", open: "Open in the App Store" },
 };
 
-function appLink(url, request) {
+// Each person's click is counted on Dibsly's server (owner, 2026-12-10: «Переходы по ссылкам `?ct=` никто не
+// считает»): the label, where they went, the platform and the language; never the address or the whole User-Agent.
+// Preview robots and other crawlers are not people. Counted after the answer is sent (`waitUntil`).
+const CRAWLERS = /bot\b|bot\/|crawl|spider|slurp|preview|headless|curl|wget|python|okhttp|go-http|node-fetch/i;
+
+function platformOf(agent) {
+  if (/iPad/.test(agent)) return "ipad";
+  if (/iPhone|iPod/.test(agent)) return "iphone";
+  if (/Android/.test(agent)) return "android";
+  if (/Macintosh/.test(agent)) return "mac";
+  if (/Windows|Linux|CrOS|X11/.test(agent)) return "desktop";
+  return "other";
+}
+
+function countClick(env, ctx, click) {
+  if (!env.SYNC) return;
+  const sent = env.SYNC.fetch("https://dibsly-sync/v1/site/click", { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(click) }).catch(() => undefined);
+  if (ctx?.waitUntil) ctx.waitUntil(sent);
+}
+
+function appLink(url, request, env, ctx) {
   const lang = url.pathname.startsWith("/en/") ? "en" : "uk";
   const text = APP_TEXT[lang];
   const asked = url.searchParams.get("ct") ?? "";
@@ -87,6 +108,9 @@ function appLink(url, request) {
   const headers = { "Cache-Control": "public, max-age=300", "Vary": "User-Agent" };
   if (!LINK_ROBOTS.test(agent)) {
     const apple = /iPhone|iPad|iPod|Macintosh/.test(agent);
+    if (request.method === "GET" && !CRAWLERS.test(agent)) {
+      countClick(env, ctx, { ct: campaign, target: apple ? "appstore" : "site", platform: platformOf(agent), language: lang });
+    }
     return new Response(null, { status: 302, headers: { ...headers, Location: apple ? store : text.site } });
   }
   const image = `https://dibslyapp.com/assets/brand/og-${lang}-2026-12.jpg`;
@@ -110,13 +134,13 @@ function appLink(url, request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname.startsWith("www.")) {
       return Response.redirect(`https://${url.hostname.slice(4)}${url.pathname}${url.search}`, 301);
     }
     if (/^\/(en\/)?app\/?$/.test(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
-      return appLink(url, request);
+      return appLink(url, request, env, ctx);
     }
     const short = /^\/s\/([A-Za-z0-9]{4,12})\/?$/.exec(url.pathname);
     if (short && request.method === "GET") return splitPage(short[1], request, env);
