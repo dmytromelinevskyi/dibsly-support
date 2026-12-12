@@ -92,7 +92,13 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The basics are free. Premium is $2.99 a month or $29.99 a year."
+                          "The basics are free. ",
+                          {
+                            "tag": "a",
+                            "attrs": { "href": "premium.html" },
+                            "children": ["Premium"]
+                          },
+                          " is $2.99 a month or $29.99 a year, and the family one, for you and four more people, is $5.99 a month or $59.99 a year. The first 7 days are free if you haven’t had Premium yet."
                         ]
                       }
                     ]
@@ -250,6 +256,11 @@
                               "Accounts, analytics, monthly plan, bill calendar, goals and banks’ rates"
                             ]
                           },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": ["Main, your way: your own blocks, sizes and colours"]
+                          },
                           { "tag": "li", "attrs": {}, "children": ["Debts, credits and FOP"] },
                           {
                             "tag": "li",
@@ -386,6 +397,28 @@
                             "tag": "li",
                             "attrs": {},
                             "children": [
+                              "The chat records and changes things for you ",
+                              {
+                                "tag": "span",
+                                "attrs": {},
+                                "children": ["(the first 3 times without Premium)"]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": ["Dibsly finds your subscriptions and regular payments"]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": ["Family: you and four more, $59.99 a year"]
+                          },
+                          {
+                            "tag": "li",
+                            "attrs": {},
+                            "children": [
                               "Statements of other banks read by the AI: up to 25 a month"
                             ]
                           },
@@ -425,6 +458,17 @@
                 "attrs": { "class": "plans-note" },
                 "children": [
                   "Prices for Ukraine. The App Store shows the price in your country; the subscription renews automatically."
+                ]
+              },
+              {
+                "tag": "p",
+                "attrs": { "class": "plans-note" },
+                "children": [
+                  {
+                    "tag": "a",
+                    "attrs": { "href": "premium.html" },
+                    "children": ["Everything in Premium"]
+                  }
                 ]
               }
             ]
@@ -613,13 +657,13 @@
                     "tag": "p",
                     "attrs": {},
                     "children": [
-                      "Email ",
+                      "In the app: Settings → “Report a problem”, where you can add screenshots. Or email ",
                       {
                         "tag": "a",
                         "attrs": { "href": "mailto:dibslysupport@gmail.com" },
                         "children": ["dibslysupport@gmail.com"]
                       },
-                      ": what you did and what happened. In the app, “Write to us” in Help adds the Dibsly and iOS versions for you."
+                      ": what you did and what happened."
                     ]
                   },
                   {

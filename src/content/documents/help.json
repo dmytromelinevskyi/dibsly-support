@@ -43,6 +43,7 @@
             "attrs": { "class": "toc", "aria-label": "Sections" },
             "children": [
               { "tag": "a", "attrs": { "href": "#start" }, "children": ["Getting started"] },
+              { "tag": "a", "attrs": { "href": "#main-page" }, "children": ["Main, your way"] },
               { "tag": "a", "attrs": { "href": "#entry" }, "children": ["Recording operations"] },
               {
                 "tag": "a",
@@ -101,6 +102,7 @@
                 "attrs": { "href": "#backup" },
                 "children": ["Backups and a new iPhone"]
               },
+              { "tag": "a", "attrs": { "href": "#report" }, "children": ["Report a problem"] },
               {
                 "tag": "a",
                 "attrs": { "href": "#delete" },
@@ -136,21 +138,21 @@
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "Install Dibsly from the App Store and tap «Get started» (the globe at the top changes the language). Dibsly asks for notifications and the AI — both can wait. Used Dibsly before? «Restore your data»: sign in, a backup or a CSV."
+                              "Install Dibsly from the App Store and tap «Get started» (the globe at the top changes the language). Used Dibsly before? «Restore your data»: sign in, a backup or a CSV."
                             ]
                           },
                           {
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "«Import your operations»: monobank in one tap, or «A statement or a file» — any bank's statement, a broker's report or another app's export (PDF, CSV or Excel), several if you like. Dibsly works out what the file is and names the accounts itself. No bank? Tap «Start without a bank»."
+                              "«Which bank do you use?»: connect monobank in one tap, or pick «Any bank» and give a statement (PDF, CSV or Excel). No bank? Tap «No bank for now». Once it is in, the next page shows where your money went in the last 30 days."
                             ]
                           },
                           {
                             "tag": "li",
                             "attrs": {},
                             "children": [
-                              "Then Main shows the «Where do we start?» card: its first row is «Add your first expense», and «See an example» shows Dibsly with made-up money. The example never turns on without that button. Once you have data, the card is «What else to set up»: the accounts, a backup and the automation that records spending itself through ",
+                              "Pick the Main you like best. Then a card at the top of Main offers one step at a time: the bank, purchases that record themselves through ",
                               {
                                 "tag": "a",
                                 "attrs": { "href": "#apple-pay" },
@@ -162,7 +164,7 @@
                                 "attrs": { "href": "#bank-notifications" },
                                 "children": ["bank notifications"]
                               },
-                              "."
+                              ", and the account. Don’t need a step? Skip it."
                             ]
                           }
                         ]
@@ -210,7 +212,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Your month"] },
-                          " — Income, Spent and Net. Tapping it opens the month's page: «How the month ends» by the calendar, «The month's moments», «The month's days» with each day's spending, and «All the month's operations». Below: Activity with drafts, then the sections you turned on: the plan, goals, the calendar, debts, credits. Debts and credits show in short only what needs your attention; the full list opens with All ›."
+                          " — Income, Spent and Net. Tapping it opens the month's page: «How the month ends» by the calendar, the plan and your usual month, «The month's moments», «The month's days» with each day's spending, and «All the month's operations». Below: Activity with drafts, then the sections you turned on: the plan, goals, the calendar, debts, credits. Debts and credits show in short only what needs your attention; the full list opens with All ›."
                         ]
                       },
                       {
@@ -243,6 +245,43 @@
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["After an update."] },
                           " Dibsly shows «What's new» once: one new feature a page, each with a short clip. When an update brings only fixes, Dibsly shows nothing."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "section",
+                "attrs": { "class": "section", "id": "main-page" },
+                "children": [
+                  { "tag": "h2", "attrs": {}, "children": ["Main, your way"] },
+                  {
+                    "tag": "div",
+                    "attrs": { "class": "card reveal" },
+                    "children": [
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Changing blocks."] },
+                          " Hold any block, or open Settings → Preferences → «Customize Main». You can remove a block, drag it elsewhere, make it bigger or smaller. «Add a block» brings a new one."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["A ready Main."] },
+                          " «Main layouts»: Standard, Minimum, Cards with your accounts as bank cards, Tiles, Ring, Pace, Capital and more. «Try on» shows it with your data, «Use» keeps it. Save your own with «Save this Main»."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["The look."] },
+                          " The colour, the header, the cards and the spacing change in the same place. Your data and the features you turned on stay as they are."
                         ]
                       }
                     ]
@@ -342,11 +381,7 @@
                 "tag": "section",
                 "attrs": { "class": "section", "id": "voice" },
                 "children": [
-                  {
-                    "tag": "h2",
-                    "attrs": {},
-                    "children": ["Voice, receipts and splitting"]
-                  },
+                  { "tag": "h2", "attrs": {}, "children": ["Voice, receipts and splitting"] },
                   {
                     "tag": "div",
                     "attrs": { "class": "card reveal" },
@@ -898,6 +933,22 @@
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["Paid by itself."] },
                           " A charge from monobank (its sync or a notification) or from a statement marks its payment in the calendar paid when it comes within three days: the same brand from any account and for any amount; the same name on the payment's account within ±10 %; an income for the exact amount. If the amount differs, the next payments take the new one. The “Paid in the calendar” message has Undo. An expense you record by hand you link yourself."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Subscriptions found for you"] },
+                          " (Premium). Dibsly spots subscriptions, phone, internet or rent in your operations, adds them to the Calendar and reminds you a day before. Remove them right in the message, and those payments are not added again. Without Premium it tells you how many it found and their sum."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["Regular payments a month."] },
+                          " A card on the calendar’s page: what all your regular payments cost a month and a year."
                         ]
                       },
                       {
@@ -1777,7 +1828,7 @@
                         "attrs": {},
                         "children": [
                           { "tag": "b", "attrs": {}, "children": ["What it can do."] },
-                          " It counts spending, finds operations, records («record taxi 180»), moves them to categories, sets limits and imports a statement with 📎. Nothing is saved until you tap «Save». After an answer Dibsly suggests what to ask next."
+                          " It counts spending, finds operations, records («record taxi 180»), moves them to categories, changes the plan, goals, debts and the blocks on Main, and imports a statement with 📎. Nothing is saved until you tap «Save». The first 3 changes in the chat are free, then with Premium."
                         ]
                       },
                       {
@@ -1966,21 +2017,12 @@
               },
               {
                 "tag": "section",
-                "attrs": {
-                  "class": "section",
-                  "id": "mac"
-                },
+                "attrs": { "class": "section", "id": "mac" },
                 "children": [
-                  {
-                    "tag": "h2",
-                    "attrs": {},
-                    "children": ["Mac"]
-                  },
+                  { "tag": "h2", "attrs": {}, "children": ["Mac"] },
                   {
                     "tag": "div",
-                    "attrs": {
-                      "class": "card reveal"
-                    },
+                    "attrs": { "class": "card reveal" },
                     "children": [
                       {
                         "tag": "p",
@@ -1993,11 +2035,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          {
-                            "tag": "b",
-                            "attrs": {},
-                            "children": ["Pages."]
-                          },
+                          { "tag": "b", "attrs": {}, "children": ["Pages."] },
                           " A sidebar as on my.dibslyapp.com: Main, History, Analytics, Accounts, Debts, Credits, the Plan, the Calendar, Goals, Investments, Taxes and FOP, then Categories, Brands, Sharing, Devices and AI, the profile and Settings. Forms and an operation's details open as a panel on the right."
                         ]
                       },
@@ -2005,11 +2043,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          {
-                            "tag": "b",
-                            "attrs": {},
-                            "children": ["Statements and keyboard."]
-                          },
+                          { "tag": "b", "attrs": {}, "children": ["Statements and keyboard."] },
                           " Drag a bank's PDF, Excel or CSV onto the window: Dibsly reads it and shows what is new before it saves anything. Amounts are typed on the keyboard, «Sections» in the menu bar opens any page, ⌘[ goes back."
                         ]
                       },
@@ -2017,11 +2051,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          {
-                            "tag": "b",
-                            "attrs": {},
-                            "children": ["What stays on the iPhone."]
-                          },
+                          { "tag": "b", "attrs": {}, "children": ["What stays on the iPhone."] },
                           " Apple Pay and bank notifications through Shortcuts and the widgets are the iPhone's and the iPad's; with sync what they record is on the Mac at once."
                         ]
                       },
@@ -2415,6 +2445,26 @@
               },
               {
                 "tag": "section",
+                "attrs": { "class": "section", "id": "report" },
+                "children": [
+                  { "tag": "h2", "attrs": {}, "children": ["Report a problem"] },
+                  {
+                    "tag": "div",
+                    "attrs": { "class": "card reveal" },
+                    "children": [
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          "Settings → «Report a problem». Pick a problem or an idea, describe it in your own words and add up to 5 screenshots. You see the technical details before sending: no sums, names or banks among them, and one switch leaves them out. Add your e-mail if you want an answer. With no internet the message waits and goes by itself."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "section",
                 "attrs": { "class": "section", "id": "delete" },
                 "children": [
                   { "tag": "h2", "attrs": {}, "children": ["Deleting data and the account"] },
@@ -2514,6 +2564,28 @@
                         "attrs": {},
                         "children": [
                           "Premium, at $2.99 a month or $29.99 a year, adds sync and shared accounts, the website, ChatGPT and Claude, notifications from any bank, AI categories, import from any other app and the short payment link. The limits are higher: up to 300 receipts a month (10 without Premium), up to 300 payment details read by the AI a month (10 without Premium), up to 25 statements of other banks a month (3 in all without Premium) and up to 40 chat questions a day (20 a month without Premium)."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["The first 7 days"] },
+                          " are free if you haven’t had Premium yet. Dibsly reminds you two days before the first charge. Everything in it is on the ",
+                          {
+                            "tag": "a",
+                            "attrs": { "href": "premium.html" },
+                            "children": ["Dibsly Premium"]
+                          },
+                          " page."
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "attrs": {},
+                        "children": [
+                          { "tag": "b", "attrs": {}, "children": ["For the family."] },
+                          " You and four more people: $59.99 a year or $5.99 a month for everyone. Settings → Dibsly Premium → «For family», then send each person a link from «My family». A link is for one person and works for 7 days. They sign in to their own Dibsly account and accept the invitation. Nobody sees anyone else’s records. Removing a person or leaving the family is in the same place."
                         ]
                       },
                       {

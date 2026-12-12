@@ -76,6 +76,7 @@ export default function Footer({ lang = 'uk' }) {
         <nav aria-label={uk ? 'Додаткові посилання' : 'More information'}>
           {[
             [uk ? 'features-uk.html' : 'features.html', uk ? 'Можливості' : 'Features'],
+            [uk ? 'premium-uk.html' : 'premium.html', 'Premium'],
             [uk ? 'support-uk.html' : 'support.html', uk ? 'Підтримка' : 'Support'],
             [uk ? 'privacy-uk.html' : 'privacy.html', uk ? 'Конфіденційність' : 'Privacy'],
             [uk ? 'terms-uk.html' : 'terms.html', uk ? 'Умови' : 'Terms'],

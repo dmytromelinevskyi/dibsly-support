@@ -2,6 +2,7 @@ const replacements = {
   main: 'main',
   drafts: 'drafts',
   banks: 'banks',
+  brands: 'brands',
   'an-1': 'analytics',
   'an-2': 'cashflow',
   'an-3': 'trends',
@@ -27,6 +28,11 @@ const replacements = {
   fop: 'fop',
   debts: 'debts',
   credits: 'credits',
+  'look-standard': 'look-standard',
+  'look-cards': 'look-cards',
+  'look-tiles': 'look-tiles',
+  'look-pace': 'look-pace',
+  'look-capital': 'look-capital',
 };
 export function capturePath(path = '') {
   const match = path.match(/^assets\/screenshots\/app\/(uk|en)-([\w-]+)\.jpg$/);

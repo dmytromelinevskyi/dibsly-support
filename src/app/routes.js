@@ -9,6 +9,23 @@ export async function loadRoute(route) {
     ]);
     return { Component: page.default, data: content.default };
   }
+  if (route === 'premium.html' || route === 'premium-uk.html') {
+    const lang = route === 'premium-uk.html' ? 'uk' : 'en';
+    const [page, copy, head] = await Promise.all([
+      import('../pages/PremiumPage.jsx'),
+      import('../content/premium.js'),
+      import('./head.js'),
+    ]);
+    return {
+      Component: page.default,
+      data: {
+        route,
+        lang,
+        copy: copy.default[lang],
+        head: head.pageHead(route, lang, copy.default[lang].head),
+      },
+    };
+  }
   const name = route.replace(/\.html$/, '');
   const loader = documents[`../content/documents/${name}.json`];
   if (!loader) return loadRoute('index.html');

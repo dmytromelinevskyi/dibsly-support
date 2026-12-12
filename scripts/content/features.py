@@ -23,7 +23,7 @@ L = {
                store="Завантажити в App Store", more="Є питання? Напиши: ",
                foot=[("features-uk.html", "Можливості"), ("help-uk.html", "Інструкції"), ("support-uk.html", "Підтримка"),
                      ("privacy-uk.html", "Конфіденційність"), ("terms-uk.html", "Умови")], help="help-uk.html", privacy="privacy-uk.html",
-               desc="Що вміє Dibsly і навіщо: кармани, що таке дохід і витрата, рахунки, імпорт банків і Apple Pay, оплата й отримання за IBAN, чат з Dibsly, аналітика, план, цілі, борги, кредити, ФОП, інвестиції й податки з них, сайт і ChatGPT чи Claude."),
+               desc="Що вміє Dibsly і навіщо: Головна на твій смак, кармани, що таке дохід і витрата, рахунки, імпорт банків і Apple Pay, оплата й отримання за IBAN, чат з Dibsly, аналітика, план, цілі, борги, кредити, ФОП, інвестиції й податки з них, сайт і ChatGPT чи Claude."),
     "en": dict(page="features.html", other="features-uk.html", other_lang="uk", other_label="UK", home="en.html",
                title="What Dibsly can do", h1="Everything Dibsly can do",
                lead="The ideas Dibsly stands on, and every feature in short: with an example and where to find it in the app.",
@@ -43,12 +43,18 @@ L = {
                store="Download on the App Store", more="Questions? Write to ",
                foot=[("features.html", "Features"), ("help.html", "Guides"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("terms.html", "Terms")],
                help="help.html", privacy="privacy.html",
-               desc="What Dibsly can do and why: pockets, what counts as income and spending, accounts, bank imports and Apple Pay, paying and getting paid by IBAN, the chat with Dibsly, analytics, plan, goals, debts, credits, FOP, investments and their taxes, the website and ChatGPT or Claude."),
+               desc="What Dibsly can do and why: Main your way, pockets, what counts as income and spending, accounts, bank imports and Apple Pay, paying and getting paid by IBAN, the chat with Dibsly, analytics, plan, goals, debts, credits, FOP, investments and their taxes, the website and ChatGPT or Claude."),
 }
 
 # (section id, uk title, en title, [features])
 # feature: id, kind (free/pro), uk (h3, text, where), en (h3, text, where), visual, guide anchor
 S = [
+ ('main-page', 'Головна', 'Main', [
+  ('main-your-way', 'free',
+   ('Головна на твій смак', 'Прибирай, додавай і пересувай блоки, міняй їм розмір і вибирай свій колір. Або постав готову: «Картки» покажуть рахунки стосом банківських карток, «Плитки» категорії, на які йде найчастіше, «Темп» скільки ще можна витратити, а «Капітал» усе, що ти маєш. Спершу побачиш її зі своїми даними, а потім вирішиш, чи ставити.', 'утримуй будь-який блок на Головній або Налаштування → Параметри → «Налаштувати Головну»'),
+   ('Main, your way', 'Remove, add and move blocks, resize them and pick your colour. Or use a ready one: Cards stacks your accounts as bank cards, Tiles shows the categories you spend on most, Pace how much you can still spend, and Capital everything you have. You see it with your own data first and then decide.', 'hold any block on Main, or Settings → Preferences → Customize Main'),
+   ('slides', [('look-standard', None), ('look-cards', None), ('look-tiles', None), ('look-pace', None), ('look-capital', None)]), 'main-page'),
+ ]),
  ('accounts', 'Рахунки', 'Accounts', [
   ('all-accounts', 'free',
    ('Усі рахунки разом', "Картки різних банків, готівка, накопичення, брокерські рахунки й рахунок ФОП у будь-яких валютах. Зверху «Під рукою»: скільки ти справді можеш витратити зараз, без накопичень та інвестицій. Рахунки можна об'єднати чи заархівувати — історія лишиться.", 'Головна'),
@@ -138,8 +144,8 @@ S = [
    ('Ask about your money', '“What did most of it go on?”, “How much did I spend on taxis this year?”, “How are my goals?”: Dibsly works it out on your device from your data and answers in your own figures, with cards. The chat opens from any page and knows where you ask from. Ask about the app itself too: how trends or investment taxes work, and Dibsly explains from its own guide. 20 questions a month free (about settings: no limit), 40 a day with Premium.', 'the Dibsly button above “+” on Main, the orange tab on the right on other pages'),
    ('phone', 'chat'), 'chat'),
   ('changes', 'free',
-   ('Змінює тільки після «Зберегти»', '«Запиши продукти 640», «перенеси поїздки Uber у Таксі», «перейменуй рахунок»: Dibsly покаже картку зі змінами, а запише лише після твого «Зберегти». Кожну зміну можна скасувати.', None),
-   ('Changes only after Save', '“Add a taxi, 180”, “move my Uber rides to Taxi”, “rename the account”: Dibsly shows a card with the change and writes it only after you tap Save. Every change can be undone.', None),
+   ('Змінює тільки після «Зберегти»', '«Запиши продукти 640», «перенеси поїздки Uber у Таксі», «перейменуй рахунок»: Dibsly покаже картку зі змінами, а запише лише після твого «Зберегти». План, цілі, борги й блоки на Головній він теж міняє. Кожну зміну можна скасувати. Перші 3 зміни безкоштовні, далі з Premium.', None),
+   ('Changes only after Save', '“Add a taxi, 180”, “move my Uber rides to Taxi”, “rename the account”: Dibsly shows a card with the change and writes it only after you tap Save. It changes the plan, goals, debts and the blocks on Main too. Every change can be undone. The first 3 changes are free, then with Premium.', None),
    ('convo', [('me', 'Запиши таксі 180', 'Add a taxi, 180'), ('ai', 'Таксі, 180 ₴, Таксі. Зберегти?', 'Taxi, ₴180, Taxi. Save it?')]), None),
   ('chat-import', 'free',
    ('Виписка просто в чат', 'Натисни скріпку й вибери виписку monobank, PrivatBank, UKRSIBBANK чи KredoBank або звіт Interactive Brokers чи Freedom Finance: Dibsly прочитає файл на пристрої, без ШІ, і запропонує імпорт у потрібний рахунок. Виписку іншого банку читає ШІ в Налаштуваннях → Імпорт та експорт.', 'чат → скріпка'),
@@ -173,6 +179,10 @@ S = [
    ('Календар платежів', 'Оренда, підписки, кредити й зарплата в календарі: на кожному дні логотипи того, що треба сплатити, а місяць показує, скільки піде й прийде. Dibsly скаже, скільки має бути на кожному рахунку до дня списання. Списання з monobank чи виписки саме закриває свій платіж; якщо це не те — «Скасувати».', 'Головна → Календар'),
    ('Payment calendar', 'Rent, subscriptions, loans and salary on a calendar: each day shows the logos of what is due, and the month says what goes out and what comes in. Dibsly tells you how much each account needs before the day it is charged. A charge from monobank or a statement marks its payment paid by itself; not that one? Undo.', 'Main → Calendar'),
    ('crop', 'calendar'), None),
+  ('regular-payments', 'pro',
+   ('Підписки знаходжу сам', 'Підписки, зв’язок, інтернет чи оренду Dibsly бачить у твоїх операціях, сам додає в Календар і нагадує за день. Не те? «Прибрати» в повідомленні, і цей платіж він більше не додасть. А картка «Регулярні платежі на місяць» показує, скільки вони коштують разом за місяць і за рік.', 'Головна → Календар'),
+   ('I find your subscriptions', 'Dibsly spots subscriptions, phone, internet or rent in your operations, adds them to the Calendar and reminds you a day before. Not a regular one? Remove it right in the message, and Dibsly won’t add it again. The “Regular payments a month” card shows what they cost together, a month and a year.', 'Main → Calendar'),
+   None, 'calendar'),
   ('goals', 'free',
    ('Цілі', 'Авто, квартира чи подушка. На ціль можна відкласти частину будь-якого рахунку, навіть основної картки, і гроші нікуди не переказуються: «Відкласти» й «Забрати». «Під рукою» скаже, скільки з нього на цілі, а Dibsly покаже, в якому місяці ти дійдеш до цілі в такому темпі. Розмір подушки він підкаже з твоїх витрат: на 1, 3 чи 6 місяців.', 'Головна → Цілі'),
    ('Goals', 'A car, a flat or a safety cushion. Set aside part of any account for a goal, your main card too, and no money moves: Set aside and Take back. On hand tells you how much of it is for goals, and Dibsly shows the month you reach the goal at your pace. It suggests a cushion from your spending: 1, 3 or 6 months.', 'Main → Goals'),
@@ -231,6 +241,10 @@ S = [
    ('Синхронізація', "Акаунт безкоштовний і не обов'язковий: увійди через Apple, Google чи пошту, а та сама адреса веде в той самий акаунт. З Premium дані однакові на всіх твоїх iPhone, iPad, Mac і на сайті.", 'аватарка на Головній'),
    ('Sync', 'An account is free and optional: sign in with Apple, Google or e-mail, and the same address leads to the same account. With Premium your data is the same on all your iPhones, iPads, your Mac and on the website.', 'the avatar on Main'),
    None, 'account'),
+  ('family', 'pro',
+   ('Premium для сім’ї', 'Ти платиш, а ще четверо людей користуються всім, що є в Premium. Запрошення надсилаєш посиланням. У кожного свій Dibsly і свій акаунт: чужих покупок ніхто не бачить, а спільним стає лише той рахунок, яким хтось поділиться. $59.99 на рік або $5.99 на місяць за всіх.', 'Налаштування → Dibsly Premium → «Для сім’ї»'),
+   ('Premium for the family', 'You pay, and four more people use everything in Premium. You send the invitation as a link. Everyone has their own Dibsly and account: nobody sees anyone else’s purchases, and only an account someone shares becomes shared. $59.99 a year or $5.99 a month for everyone.', 'Settings → Dibsly Premium → For family'),
+   None, 'premium'),
   ('backups', 'free',
    ('Резервні копії', 'Зашифровані копії в твоєму iCloud Drive чи Google Drive. Новий iPhone, iPad чи перевстановлення: відновиш усе з копії.', 'Налаштування → Резервні копії та відновлення'),
    ('Backups', 'Encrypted backups in your iCloud Drive or Google Drive. A new iPhone or iPad, or a reinstall: restore everything from a backup.', 'Settings → Backup & recovery'),
@@ -239,6 +253,10 @@ S = [
    ('Іконка на вибір', 'Темна, світла або як у системі: світла на світлому екрані «Додому», темна — на темному.', 'Налаштування → Параметри → «Іконка застосунку»'),
    ('Pick your icon', 'Dark, light or matching the system: light on a light Home Screen, dark on a dark one.', 'Settings → Preferences → App icon'),
    None, 'app-icon'),
+  ('report', 'free',
+   ('Повідомити про проблему', 'Щось не працює чи чогось бракує? Напиши просто в застосунку, додай до 5 скриншотів, і відповідь прийде на пошту. Перед надсиланням видно, які технічні дані підуть разом із листом: сум, назв і банків серед них немає.', 'Налаштування → «Повідомити про проблему»'),
+   ('Report a problem', 'Something doesn’t work or is missing? Write right in the app, add up to 5 screenshots, and the answer comes by e-mail. Before sending you see which technical details go along: no sums, names or banks among them.', 'Settings → Report a problem'),
+   None, 'report'),
  ]),
  ('personas', 'Мої Дібслі', 'My Dibsly', [
   ('my-dibsly', 'free',

@@ -43,7 +43,10 @@ export default function Header({ lang = 'uk', route = 'index.html' }) {
       [at('price'), uk ? 'Ціна' : 'Pricing'],
       [at('faq'), uk ? 'Питання' : 'FAQ'],
     ],
-    features = [page('features'), uk ? 'Можливості' : 'Features'],
+    pages = [
+      [page('features'), uk ? 'Можливості' : 'Features'],
+      [page('premium'), 'Premium'],
+    ],
     help = [
       [page('help'), uk ? 'Інструкції' : 'Guide'],
       [page('support'), uk ? 'Підтримка' : 'Support'],
@@ -103,11 +106,13 @@ export default function Header({ lang = 'uk', route = 'index.html' }) {
               </li>
             ))}
             <li className="nav-sep" aria-hidden="true" />
-            <li>
-              <a className="nav-top" href={features[0]} aria-current={current(features[0])}>
-                {features[1]}
-              </a>
-            </li>
+            {pages.map(([href, text]) => (
+              <li key={href}>
+                <a className="nav-top" href={href} aria-current={current(href)}>
+                  {text}
+                </a>
+              </li>
+            ))}
             {[['help', uk ? 'Допомога' : 'Help', help]].map(([id, label, items]) => (
               <li className="nav-group" key={id}>
                 <button
@@ -180,7 +185,7 @@ export default function Header({ lang = 'uk', route = 'index.html' }) {
         <nav className="nav-sheet-body" aria-label={uk ? 'Головне меню' : 'Main menu'}>
           {[
             [uk ? 'На головній' : 'On the home page', sections],
-            [uk ? 'Сторінки' : 'Pages', [features]],
+            [uk ? 'Сторінки' : 'Pages', pages],
             [uk ? 'Допомога' : 'Help', help],
           ].map(([title, items], index) => (
             <div className="nav-sheet-group" key={index}>

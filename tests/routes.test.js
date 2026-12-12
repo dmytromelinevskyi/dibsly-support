@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { routeFromPath } from '../src/app/route-path.js';
-test('all 13 public pages resolve through their original URL and Cloudflare clean alias', async () => {
+test('all 15 public pages resolve through their original URL and Cloudflare clean alias', async () => {
   const routes = JSON.parse(await readFile(new URL('../src/content/routes.json', import.meta.url)));
   assert.equal(routeFromPath('/'), 'index.html');
   for (const route of Object.keys(routes)) {

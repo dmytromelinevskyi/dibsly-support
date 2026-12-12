@@ -26,6 +26,8 @@ const used = new Set([
   'p-qr',
   'c-fop',
 ]);
+/** Main's looks that go by in the hero's phone after the live «Стандарт» (1.1.6). */
+const looks = ['cards', 'tiles', 'pace', 'capital'];
 const asset = (name) => `/assets/journey/${name}`;
 /** A title's words, each its own span, so the engine raises them without touching React's nodes. */
 // Each word rises inside its own mask: on a phone a title's line wraps, and a word hidden under a line's mask showed in
@@ -117,52 +119,75 @@ export default function JourneyLanding({ lang }) {
                 <IPhoneFrame className="hero-phone">
                   <div className="screen" data-tabs={data.tabs}>
                     <div className="live">
-                      <img
-                        className="screen-long"
-                        src={asset(`${lang}-main-empty.jpg`)}
-                        alt={data.stripAlt}
-                        width="750"
-                        height="2874"
-                        fetchPriority="high"
-                      />
-                      <div className="ios-top" aria-hidden="true">
+                      <div className="live-page">
                         <img
-                          className="ios-head"
-                          src={asset(`${lang}-main-head.jpg`)}
-                          alt=""
+                          className="screen-long"
+                          src={asset(`${lang}-main-empty.jpg`)}
+                          alt={data.stripAlt}
                           width="750"
-                          height="221"
+                          height="2874"
+                          fetchPriority="high"
                         />
-                      </div>
-                      <i className="ios-home" aria-hidden="true" />
-                      <div className="ios-tabbar" aria-hidden="true">
-                        <div className="ios-pill">
-                          {data.tabLabels.map((label, index) => (
-                            <span key={label} className={`ios-tab${index ? '' : ' on'}`}>
-                              {tabIcons[index]}
-                              {label}
-                            </span>
-                          ))}
+                        <div className="ios-top" aria-hidden="true">
+                          <img
+                            className="ios-head"
+                            src={asset(`${lang}-main-head.jpg`)}
+                            alt=""
+                            width="750"
+                            height="221"
+                          />
                         </div>
-                        <img
-                          className="ios-dibsly"
-                          src={asset('dibsly-button.png')}
-                          alt=""
-                          width="184"
-                          height="184"
-                        />
-                        <span className="ios-plus">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.4"
-                            strokeLinecap="round"
-                          >
-                            <path d="M12 5v14M5 12h14" />
-                          </svg>
-                        </span>
+                        <i className="ios-home" aria-hidden="true" />
+                        <div className="ios-tabbar" aria-hidden="true">
+                          <div className="ios-pill">
+                            {data.tabLabels.map((label, index) => (
+                              <span key={label} className={`ios-tab${index ? '' : ' on'}`}>
+                                {tabIcons[index]}
+                                {label}
+                              </span>
+                            ))}
+                          </div>
+                          <img
+                            className="ios-dibsly"
+                            src={asset('dibsly-button.png')}
+                            alt=""
+                            width="184"
+                            height="184"
+                          />
+                          <span className="ios-plus">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.4"
+                              strokeLinecap="round"
+                            >
+                              <path d="M12 5v14M5 12h14" />
+                            </svg>
+                          </span>
+                        </div>
                       </div>
+                      <div className="looks" aria-hidden="true">
+                        {looks.map((name) => (
+                          <img
+                            key={name}
+                            className="look"
+                            src={asset(`${lang}-look-${name}.webp`)}
+                            alt=""
+                            width="750"
+                            height="1744"
+                            decoding="async"
+                            fetchPriority="low"
+                          />
+                        ))}
+                      </div>
+                      <img
+                        className="look-status"
+                        src={asset('status-bar.webp')}
+                        alt=""
+                        width="750"
+                        height="96"
+                      />
                     </div>
                     <div className="frames" aria-hidden="true">
                       <div className="sheet-dim" />

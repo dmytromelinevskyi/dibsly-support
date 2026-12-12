@@ -10,7 +10,7 @@ Node.js 22.12+ is required.
 ```sh
 npm ci
 npm run dev       # http://127.0.0.1:4174/
-npm run build     # prerender all 13 routes into dist/
+npm run build     # prerender all 15 routes into dist/
 npm run preview   # serve the production build
 npm test
 npm run check     # after build: routes, links, images and output boundaries

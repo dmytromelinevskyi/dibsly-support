@@ -50,5 +50,13 @@
   "privacy.html": {
     "lang": "en",
     "file": "content/documents/privacy.json"
+  },
+  "premium-uk.html": {
+    "lang": "uk",
+    "file": "content/premium.js"
+  },
+  "premium.html": {
+    "lang": "en",
+    "file": "content/premium.js"
   }
 }

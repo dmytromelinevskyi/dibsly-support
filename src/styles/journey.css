@@ -425,6 +425,37 @@
   inset: 0;
   background: #0d0c0a;
 }
+/* The hero's looks: the live Main is a page, each look a page beside it, and the status bar stands over them all (it
+   is cut off their pictures). */
+.v3 .live-page {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.v3 .looks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.v3 .screen .look,
+.v3 .screen .look-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  object-fit: initial;
+}
+.v3 .screen .look-status {
+  z-index: 4;
+}
+.v3 .screen .look {
+  transform: translateX(100%);
+  will-change: transform;
+}
 .v3 .frames {
   position: absolute;
   inset: 0;

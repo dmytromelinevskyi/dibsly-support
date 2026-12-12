@@ -503,61 +503,72 @@ export async function startJourney(root, { lang, reduced }) {
     // Analytics' Flow, Trends and Capital tabs, x in points (their widths follow the language's words).
     var tabs = (screen.getAttribute('data-tabs') || '161,244,337').split(',').map(Number);
     // What sits elsewhere on the English frames (points, measured on the captures of 2026-12-06); the rest is the same
-    // for both: how far the chat scrolls from its top, its «Нова витрата» card, step 01's new draft (top, height: each one lands at the top of
-    // «Активність», under the month's «Відкласти» tip) and the ✓ of the first one, the chat's «Зберегти» and its
-    // «Збережено» row (y; the chat's card sits lower in English), and the ФОП's «До сплати» block and «Декларація і
+    // for both: the chat's last answer (its height) and its «Зберегти» (x), step 01's new draft (top, height: each one lands at the top of
+    // «Активність», under the month's «Відкласти» tip) and the ✓ of the first one, and the ФОП's «До сплати» block and «Декларація і
     // податки» row ([top, height]: the English ФОП is a Pro Max frame, pushed from Main, 2026-12-06).
     var spot =
       lang === 'en'
         ? {
-            chat: 106.7,
-            card: 416,
+            answer: 178,
+            save: 340,
             row1: [602, 52],
             row2: [602, 52],
             tick: 682,
-            save: 559,
-            saved: 567,
             due: [110, 92],
             taxes: [316, 42],
           }
         : {
-            chat: 128.7,
-            card: 395,
+            answer: 154,
+            save: 323,
             row1: [602, 52],
             row2: [602, 52],
             tick: 682,
-            save: 537,
-            saved: 545,
             due: [117, 107],
             taxes: [345, 46],
           };
 
-    function travel() {
-      var tabs = live.querySelector('.ios-tabbar');
-      return (
-        strip.offsetTop + strip.offsetHeight - (screen.offsetHeight - tabs.offsetHeight * 0.95)
-      );
-    }
+    // The hero: Main's looks go by sideways one after another, «Стандарт» (the live Main) first and last, under a status
+    // bar that stands still (owner, 2026-12-12). Nothing moves until every picture is there.
+    var main = live.querySelector('.live-page'),
+      looks = screen.querySelector('.looks'),
+      pages = all('.looks .look', screen);
     function startLoop() {
       if (loop) loop.kill();
       gsap.set(strip, { y: 0 });
-      loop = gsap.to(strip, {
-        y: function () {
-          return -travel();
-        },
-        duration: 26,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-        repeatDelay: 1.6,
-        delay: 2.4,
+      gsap.set(looks, { opacity: 1 });
+      // x: 0 drops the shift the stylesheet keeps them aside with: GSAP would add its own to it.
+      gsap.set(pages, { x: 0, xPercent: 100 });
+      gsap.set(main, { xPercent: 0 });
+      loop = gsap.timeline({ repeat: -1, delay: 2.2 });
+      // The live Main is the first page and the last.
+      var slide = { duration: 0.85, ease: 'power3.inOut' },
+        at = 0;
+      pages.forEach(function (page, index) {
+        var before = pages[index - 1];
+        if (before) loop.to(before, Object.assign({ xPercent: -100 }, slide), at);
+        else loop.to(main, Object.assign({ xPercent: -100 }, slide), at);
+        loop.fromTo(
+          page,
+          { xPercent: 100 },
+          Object.assign({ xPercent: 0, immediateRender: false }, slide),
+          at
+        );
+        at += 2.9;
       });
+      loop.to(pages[pages.length - 1], Object.assign({ xPercent: -100 }, slide), at);
+      // Set and moved apart: a fromTo here drew Main off the screen from the loop's first frame.
+      loop.set(main, { xPercent: 100 }, at);
+      loop.to(main, Object.assign({ xPercent: 0 }, slide), at + 0.01);
+      loop.to({}, { duration: 2.2 });
     }
     function stopLoop() {
-      if (loop) {
-        loop.kill();
-        loop = null;
-      }
+      if (!loop) return;
+      loop.kill();
+      loop = null;
+      gsap.killTweensOf([looks, main].concat(pages));
+      // A look caught on the way fades off the live Main, which is back in its place under it.
+      gsap.set(main, { xPercent: 0 });
+      gsap.to(looks, { opacity: 0, duration: 0.45, ease: 'power1.inOut' });
     }
     function x(pt) {
       return (pt / 402) * 100 + '%';
@@ -938,9 +949,8 @@ export async function startJourney(root, { lang, reduced }) {
         toast(tl, 'plus', 8.2, 10.8);
         mark(tl, 146, 418, 104, 46, 8.5, 2.0);
       },
-      // On Main the finger taps Dibsly's button above «+»; the chat rises as a sheet at its top (what went where, the
-      // card marked), then scrolls down to the answer and the expense it is ready to save; «Зберегти» saves it:
-      // «✓ Збережено» and «Відмінити» on the card (that frame's chat sits 20 points lower: a slow fade, no jump).
+      // On Main the finger taps Dibsly's button above «+»; the chat rises as a sheet with «таксі 230» and the expense
+      // it made ready; «Зберегти» records it, then a question about the subscriptions gets its sum (1.1.6).
       ask: function (tl) {
         var open = 1.5;
         tl.set(strip, { y: 0 }, 0);
@@ -948,13 +958,12 @@ export async function startJourney(root, { lang, reduced }) {
         tap(tl, 349, 731, 1.3);
         release(tl, 1.8);
         show(tl, 'c-chat-top', 'sheet', open);
-        mark(tl, 14, 200, 374, 185, open + 0.9, 1.8);
-        scroll(tl, 'c-chat', open + 3.4, spot.chat, 122, 712);
-        mark(tl, 16, spot.card, 370, 186, open + 4.6, 2.2);
-        tap(tl, 288, spot.save, open + 7.2);
-        show(tl, 'c-chat-saved', 'soft', open + 7.35);
-        release(tl, 7.9 + open);
-        mark(tl, 22, spot.saved - 19, 358, 38, open + 8.2, 2.2);
+        mark(tl, 14, 198, 374, 192, open + 1.0, 1.8);
+        tap(tl, spot.save, 328, open + 3.6);
+        show(tl, 'c-chat-saved', 'soft', open + 3.75);
+        release(tl, open + 4.3);
+        show(tl, 'c-chat', 'soft', open + 6.2);
+        mark(tl, 14, 409, 374, spot.answer, open + 7.4, 2.6);
       },
       // Analytics' four tabs one by one (Categories → Flow → Trends → Capital, the tabs measured on the frames: the
       // screen's data-tabs, as wide as their words).
@@ -1053,8 +1062,16 @@ export async function startJourney(root, { lang, reduced }) {
       timeline = gsap.timeline();
       scenes[name](timeline);
     }
-    if (strip.complete) startLoop();
-    else strip.addEventListener('load', startLoop);
+    Promise.all(
+      [strip].concat(pages).map(function (image) {
+        return image.decode();
+      })
+    ).then(
+      function () {
+        if (!playing || playing === 'hero') startLoop();
+      },
+      function () {}
+    );
 
     // Each step plays its scene as it comes in, and going back up plays the one before.
     var order = all('[data-scene]');

@@ -30,7 +30,9 @@ for (const route of Object.keys(routes)) {
       ? 'src/pages/LandingPage.jsx'
       : route === 'split.html'
         ? 'src/pages/SplitPage.jsx'
-        : 'src/pages/DocumentPage.jsx';
+        : /^premium(-uk)?\.html$/.test(route)
+          ? 'src/pages/PremiumPage.jsx'
+          : 'src/pages/DocumentPage.jsx';
   const styles = [...new Set(collectCSS(pageKey))]
     .map((file) => `<link rel="stylesheet" href="./${file}">`)
     .join('\n');

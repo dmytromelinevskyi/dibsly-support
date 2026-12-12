@@ -85,15 +85,15 @@
       },
       {
         "name": "c-chat-top",
-        "alt": "Чат з Dibsly: на що пішло найбільше"
+        "alt": "Чат з Dibsly: «таксі 230» готове до запису"
       },
       {
         "name": "c-chat",
-        "alt": "Чат з Dibsly: найбільші витрати й запис кави"
+        "alt": "Чат з Dibsly: таксі збережено, скільки пішло на підписки"
       },
       {
         "name": "c-chat-saved",
-        "alt": "Чат: витрату збережено, можна відмінити"
+        "alt": "Чат: витрату на таксі збережено"
       },
       {
         "name": "c-plan",
@@ -372,15 +372,15 @@
       },
       {
         "name": "c-chat-top",
-        "alt": "Chat with Dibsly: where most of it went"
+        "alt": "Chat with Dibsly: “taxi 12” ready to save"
       },
       {
         "name": "c-chat",
-        "alt": "Chat with Dibsly: the biggest spending and a coffee added"
+        "alt": "Chat with Dibsly: the taxi saved, how much went on subscriptions"
       },
       {
         "name": "c-chat-saved",
-        "alt": "The chat: the expense saved, with Undo"
+        "alt": "Chat: the taxi expense saved"
       },
       {
         "name": "c-plan",

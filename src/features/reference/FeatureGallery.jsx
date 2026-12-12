@@ -9,7 +9,7 @@ const groups = [
   {
     id: 'daily',
     label: ['Щодня', 'Every day'],
-    scenes: ['plus', 'voice', 'receipt', 'brands', 'premium', 'banks'],
+    scenes: ['plus', 'edit', 'voice', 'receipt', 'brands', 'premium', 'banks'],
   },
   {
     id: 'future',
@@ -29,13 +29,14 @@ const groups = [
 ];
 const labels = {
   plus: ['Олдскул? Тисни «+».', 'Old school? Tap “+”.'],
+  edit: ['Головна на твій смак.', 'Main, your way.'],
   voice: ['Сказати. І записати.', 'Say it. Save it.'],
   receipt: ['Сфоткай чек. Розділи.', 'Snap the receipt. Split it.'],
   premium: ['Розкласти покупки з ШІ.', 'Let AI sort the purchases.'],
   banks: ['Твої банки поруч.', 'Your banks, together.'],
   plan: ['Місяць за твоїм планом.', 'A month on your terms.'],
   goals: ['Великі плани ближче.', 'Bigger plans, closer.'],
-  calendar: ['Без забутих платежів.', 'No forgotten payments.'],
+  calendar: ['Підписки вже в Календарі.', 'Subscriptions, already in the calendar.'],
   salary: ['Від зарплати до зарплати.', 'From payday to payday.'],
   analytics: ['На що пішли гроші.', 'Where the money went.'],
   cashflow: ['Прийшло. Пішло. Залишилось.', 'In. Out. Left over.'],

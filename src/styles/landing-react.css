@@ -176,6 +176,23 @@
 .landing-details .checks.orange li::before {
   color: var(--orange);
 }
+.landing-details .plan-family {
+  font-weight: 600;
+  line-height: 1.5;
+  margin: auto 0 18px;
+}
+.landing-details .plan-family + .button.wide {
+  margin-top: 0;
+}
+.landing-details .plan-more {
+  align-self: center;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--orange);
+  font-weight: 600;
+}
 .landing-details .button {
   display: inline-flex;
   align-items: center;
@@ -191,6 +208,8 @@
 .landing-details .button.wide {
   margin-top: auto;
   width: 100%;
+  justify-content: center;
+  text-align: center;
 }
 .landing-details .button.light {
   background: var(--ink);

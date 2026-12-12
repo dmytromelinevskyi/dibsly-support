@@ -185,6 +185,11 @@
                         {
                           "tag": "li",
                           "attrs": {},
+                          "children": ["Головна на твій смак: свої блоки й кольори"]
+                        },
+                        {
+                          "tag": "li",
+                          "attrs": {},
                           "children": [
                             "monobank в один тап і виписки monobank, PrivatBank, UKRSIBBANK і KredoBank"
                           ]
@@ -259,42 +264,29 @@
                       "tag": "ul",
                       "attrs": { "class": "checks orange" },
                       "children": [
-                        { "tag": "li", "attrs": {}, "children": ["40 питань до Dibsly на день"] },
                         {
                           "tag": "li",
                           "attrs": {},
-                          "children": [
-                            "Синхронізація між iPhone, iPad, Mac і сайтом my.dibslyapp.com"
-                          ]
+                          "children": ["Покупки зі сповіщень будь-якого банку"]
                         },
-                        { "tag": "li", "attrs": {}, "children": ["Dibsly на Маці"] },
+                        {
+                          "tag": "li",
+                          "attrs": {},
+                          "children": ["Чат рахує й записує: 40 питань на день"]
+                        },
+                        { "tag": "li", "attrs": {}, "children": ["Підписки знаходжу сам"] },
+                        { "tag": "li", "attrs": {}, "children": ["Mac, портал і синхронізація"] },
                         {
                           "tag": "li",
                           "attrs": {},
                           "children": ["ChatGPT і Claude з доступом до твоїх даних"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Спільні рахунки й сповіщення будь-якого банку"]
-                        },
-                        { "tag": "li", "attrs": {}, "children": ["Коротке посилання на оплату"] },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["ШІ розкладає покупки, до 300 чеків на місяць"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Виписки інших банків, прочитані ШІ: до 25 на місяць"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Імпорт з будь-якого застосунку через ШІ"]
                         }
                       ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": { "class": "plan-family" },
+                      "children": ["Для сім’ї, до 5 людей: $59.99 на рік"]
                     },
                     {
                       "tag": "a",
@@ -302,7 +294,12 @@
                         "class": "button hot wide",
                         "href": "https://apps.apple.com/app/id6765870838"
                       },
-                      "children": ["Вибрати Premium"]
+                      "children": ["Спробувати 7 днів безкоштовно"]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": { "class": "plan-more", "href": "premium-uk.html" },
+                      "children": ["Усе, що входить у Premium"]
                     }
                   ]
                 }
@@ -377,7 +374,12 @@
                       "tag": "p",
                       "attrs": {},
                       "children": [
-                        "Основне — безкоштовно. Premium — $2.99 на місяць або $29.99 на рік."
+                        "Основне безкоштовне. Premium коштує $2.99 на місяць або $29.99 на рік, сімейний до 5 людей $5.99 або $59.99. Перші 7 днів безкоштовні, якщо Premium у тебе ще не було. ",
+                        {
+                          "tag": "a",
+                          "attrs": { "href": "premium-uk.html" },
+                          "children": ["Що входить у Premium"]
+                        }
                       ]
                     }
                   ]

@@ -187,6 +187,11 @@
                         {
                           "tag": "li",
                           "attrs": {},
+                          "children": ["Main, your way: your own blocks and colours"]
+                        },
+                        {
+                          "tag": "li",
+                          "attrs": {},
                           "children": [
                             "monobank in one tap and monobank, PrivatBank, UKRSIBBANK and KredoBank statements"
                           ]
@@ -267,40 +272,29 @@
                       "tag": "ul",
                       "attrs": { "class": "checks orange" },
                       "children": [
-                        { "tag": "li", "attrs": {}, "children": ["40 questions to Dibsly a day"] },
                         {
                           "tag": "li",
                           "attrs": {},
-                          "children": ["Sync between iPhone, iPad, Mac and my.dibslyapp.com"]
+                          "children": ["Purchases from any bank’s notifications"]
                         },
-                        { "tag": "li", "attrs": {}, "children": ["Dibsly on the Mac"] },
+                        {
+                          "tag": "li",
+                          "attrs": {},
+                          "children": ["A chat that counts and records: 40 questions a day"]
+                        },
+                        { "tag": "li", "attrs": {}, "children": ["I find your subscriptions"] },
+                        { "tag": "li", "attrs": {}, "children": ["Mac, the portal and sync"] },
                         {
                           "tag": "li",
                           "attrs": {},
                           "children": ["ChatGPT and Claude with access to your data"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Shared accounts and notifications from any bank"]
-                        },
-                        { "tag": "li", "attrs": {}, "children": ["A short link to get paid"] },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["AI sorts purchases, up to 300 receipts a month"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Statements of other banks read by the AI: up to 25 a month"]
-                        },
-                        {
-                          "tag": "li",
-                          "attrs": {},
-                          "children": ["Import from any app, read by the AI"]
                         }
                       ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": { "class": "plan-family" },
+                      "children": ["For family, up to 5 people: $59.99 a year"]
                     },
                     {
                       "tag": "a",
@@ -308,7 +302,12 @@
                         "class": "button hot wide",
                         "href": "https://apps.apple.com/app/id6765870838"
                       },
-                      "children": ["Get Premium"]
+                      "children": ["Try 7 days free"]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": { "class": "plan-more", "href": "premium.html" },
+                      "children": ["Everything in Premium"]
                     }
                   ]
                 }
@@ -383,7 +382,12 @@
                       "tag": "p",
                       "attrs": {},
                       "children": [
-                        "The basics are free. Premium is $2.99 a month or $29.99 a year."
+                        "The basics are free. Premium is $2.99 a month or $29.99 a year, the family one for up to 5 people $5.99 or $59.99. The first 7 days are free if you haven’t had Premium yet. ",
+                        {
+                          "tag": "a",
+                          "attrs": { "href": "premium.html" },
+                          "children": ["What’s in Premium"]
+                        }
                       ]
                     }
                   ]
